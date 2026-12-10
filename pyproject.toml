@@ -92,7 +92,7 @@ include = [
 	"employee_timeclock/www/job_timeclock/src/**",
 ]
 tsconfig = "tsconfig.react.json"
-# The kiosks' tests go here for `yarn check` and CI to run them: frappe-nix's own unit test script
+# The kiosks' tests go here for `pnpm run check` and CI to run them: frappe-nix's own unit test script
 # is for node --test.
 check = "tsc -p tsconfig.react.json && vitest run --coverage"
 

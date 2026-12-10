@@ -10,7 +10,7 @@ This page is for people changing the app. [How it works](architecture.md) explai
 
 ## Set up
 
-You need Node 24 or newer and yarn. `nix develop` (or `direnv allow`) gives you both, plus the git hooks and a dev bench with ERPNext and HRMS:
+You need Node 24 or newer and pnpm; `corepack enable` installs the pnpm version named in package.json. `nix develop` (or `direnv allow`) gives you the dev shell, plus the git hooks and a dev bench with ERPNext and HRMS:
 
 ```bash
 nix develop
@@ -22,19 +22,19 @@ frappe-test --reuse-site
 
 ## Commands
 
-| Command                    | What it does                                                                                                                                                 |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `yarn build`               | Builds the old Vue job tracker with Vite, then registers it in the bench's `sites/assets/assets.json` (`scripts/vite-register.mjs`; skipped outside a bench) |
-| `yarn dev:job_timeclock`   | Rebuilds the old Vue tracker on change                                                                                                                       |
-| `yarn typecheck`           | Type-checks the scripts, the desk JavaScript and the kiosks                                                                                                  |
-| `yarn lint`, `yarn format` | Runs oxlint and oxfmt; `yarn lint:css` runs stylelint on the SCSS                                                                                            |
-| `yarn test`                | Runs the kiosks' tests (Vitest), and fails unless they cover every line and branch                                                                           |
-| `yarn run check`           | Runs `format:check`, `lint`, `lint:css` and `typecheck` together, the last including the kiosks' tests (plain `yarn check` is Yarn's own command)            |
-| `generate-types`           | Regenerates `www/job_timeclock/src/types.ts` from the Pydantic models in `www/job_timeclock/models.py` (defined in `nix/local.nix`)                          |
-| `frappe-test --reuse-site` | Runs the Python tests on the dev site, with coverage                                                                                                         |
-| `frappe-shots`             | Rebuilds the demo site (`employee_timeclock/demo.py`) and retakes the screenshots in `docs/screenshots/`                                                     |
+| Command                            | What it does                                                                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm run build`                   | Builds the old Vue job tracker with Vite, then registers it in the bench's `sites/assets/assets.json` (`scripts/vite-register.mjs`; skipped outside a bench) |
+| `pnpm run dev:job_timeclock`       | Rebuilds the old Vue tracker on change                                                                                                                       |
+| `pnpm run typecheck`               | Type-checks the scripts, the desk JavaScript and the kiosks                                                                                                  |
+| `pnpm run lint`, `pnpm run format` | Runs oxlint and oxfmt; `pnpm run lint:css` runs stylelint on the SCSS                                                                                        |
+| `pnpm run test`                    | Runs the kiosks' tests (Vitest), and fails unless they cover every line and branch                                                                           |
+| `pnpm run check`                   | Runs `format:check`, `lint`, `lint:css` and `typecheck` together, the last including the kiosks' tests                                                       |
+| `generate-types`                   | Regenerates `www/job_timeclock/src/types.ts` from the Pydantic models in `www/job_timeclock/models.py` (defined in `nix/local.nix`)                          |
+| `frappe-test --reuse-site`         | Runs the Python tests on the dev site, with coverage                                                                                                         |
+| `frappe-shots`                     | Rebuilds the demo site (`employee_timeclock/demo.py`) and retakes the screenshots in `docs/screenshots/`                                                     |
 
-The desk JavaScript and the kiosks (`public/js/*.js`, the `*.bundle.*` files in `public/`) are built by `bench build` with esbuild, as in any Frappe app. A kiosk's bundle in `public/js/` is one line importing its `www/<page>/src/main`; all its source lives there. `bench build` also runs `yarn build`, so the old Vue tracker is built with it.
+The desk JavaScript and the kiosks (`public/js/*.js`, the `*.bundle.*` files in `public/`) are built by `bench build` with esbuild, as in any Frappe app. A kiosk's bundle in `public/js/` is one line importing its `www/<page>/src/main`; all its source lives there. `bench build` also runs `pnpm run build`, so the old Vue tracker is built with it.
 
 ## Where things live
 
@@ -95,7 +95,7 @@ bench --site <TEST_SITE> run-tests --app employee_timeclock
 
 `frappe-test --reuse-site` runs them with coverage of the app alone. The floor is `fail_under` in `pyproject.toml` (80), and coverage leaves out the tests, the patches and the legacy tracker.
 
-There are no JavaScript unit tests. `yarn typecheck`, `yarn lint` and `yarn format:check` are the front-end gates.
+There are no JavaScript unit tests. `pnpm run typecheck`, `pnpm run lint` and `pnpm run format:check` are the front-end gates.
 
 ## Continuous integration and releases
 
