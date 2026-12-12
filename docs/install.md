@@ -11,7 +11,7 @@ Employee Timeclock installs like any Frappe app. Two things are specific to it: 
 ## Before you start
 
 - A bench with Frappe v16 and a site that has ERPNext and HRMS installed.
-- Node 24 or newer and yarn on the bench machine.
+- Node 24 or newer and pnpm on the bench machine; `corepack enable` installs the pnpm version named in package.json.
 - A System Manager login on the site.
 
 ## Install
@@ -26,7 +26,7 @@ bench --site <SITE_NAME> install-app employee_timeclock
 > [!IMPORTANT]
 > The `version-16` branch still holds 16.0.0, from before the app was renamed from `timeclock`. Until the next release moves it, install from `main` instead: `bench get-app https://github.com/Avunu/employee_timeclock --branch main`.
 
-`bench get-app` builds the app's assets. If you pull new code by hand, run `bench build --app employee_timeclock`: Frappe's build bundles the badge kiosk and the job time tracker, and runs the app's `yarn build` for the old Vue tracker. Without it, `/timeclock` and `/job_timeclock` load no script.
+`bench get-app` builds the app's assets. If you pull new code by hand, run `bench build --app employee_timeclock`: Frappe's build bundles the badge kiosk and the job time tracker, and runs the app's `pnpm run build` for the old Vue tracker. Without it, `/timeclock` and `/job_timeclock` load no script.
 
 Then set the app up: [Configuration](configuration.md#set-up-a-kiosk) walks through the kiosk user, the badges and the kiosk device.
 

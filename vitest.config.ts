@@ -1,7 +1,7 @@
 // Copyright (c) 2026, Avunu LLC and contributors
 // For license information, please see license.txt
 
-// The React kiosks' tests (`yarn test`, and part of `yarn typecheck`), apart from vite.config.ts,
+// The React kiosks' tests (`pnpm run test`, and part of `pnpm run typecheck`), apart from vite.config.ts,
 // which builds the old Vue tracker. Every line and branch of the kiosk is covered, and the run fails if any is not.
 
 import { defineConfig } from "vitest/config";
