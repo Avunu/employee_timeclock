@@ -31,13 +31,13 @@
 		"employee_timeclock/public/dist/**",
 		".frappe-nix/**",
 		".dev-dist/**",
+		".venv/**",
 		"nix/**",
 		"docs-site/**",
 		"types/doctypes.d.ts",
 		"components.d.ts",
 		"employee_timeclock/public/js/job_timeclock/components.d.ts",
-		"employee_timeclock/www/job_timeclock/src/types.ts",
-		".venv/**"
+		"employee_timeclock/www/job_timeclock/src/types.ts"
 	],
 	"overrides": [
 		{
