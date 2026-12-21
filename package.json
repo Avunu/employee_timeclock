@@ -21,7 +21,7 @@
 		"check": "yarn -s format:check && yarn -s lint && yarn -s lint:css && yarn -s typecheck"
 	},
 	"dependencies": {
-		"@carbon/react": "^1.122.1",
+		"@carbon/react": "^1.123.0",
 		"@eonasdan/tempus-dominus": "^6",
 		"@headlessui/vue": "^1.7.23",
 		"@popperjs/core": "^2.11.8",
@@ -38,8 +38,8 @@
 		"react-dom": "^19.3.0",
 		"simplebar-vue": "^2.4.2",
 		"socket.io-client": "^4.8.4",
-		"vue": "3.5.47",
-		"vue-router": "^5.7.1",
+		"vue": "3.5.48",
+		"vue-router": "^5.7.5",
 		"vue-toastification": "^2.0.0-rc.5",
 		"vue3-plotly-ts": "^1.0.4",
 		"vue3-spinners": "^1.3.3"
