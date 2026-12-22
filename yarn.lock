@@ -1219,10 +1219,10 @@
   resolved "https://registry.yarnpkg.com/@tiptap/extension-bold/-/extension-bold-3.35.3.tgz#ae6ecfdd3e7800c3e01990cc9c34e09f8ec13f38"
   integrity sha512-462Ltz2x7UarED5Zr+mKc4oa4Jk6UrPsPdjvv0RrnhGwvIc76cLULMojZFfuagPXeIGjAGV5boRWmeSVNr1ggA==
 
-"@tiptap/extension-bubble-menu@3.35.2":
-  version "3.35.2"
-  resolved "https://registry.yarnpkg.com/@tiptap/extension-bubble-menu/-/extension-bubble-menu-3.35.2.tgz#a3f898beb5a4cc220b786cf0f8a45935471bdc44"
-  integrity sha512-1Prc19k75sNLUa7cJLTcsdKx1h2uH53DN3ycs3X72DtvyxSdeKZ1aTTG0zK4cCpflXoouU7yuV3wrmLwtSl2SA==
+"@tiptap/extension-bubble-menu@3.35.3":
+  version "3.35.3"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-bubble-menu/-/extension-bubble-menu-3.35.3.tgz#2bd83bc601463c93e90b6c9cea1bfe58e6f0ef41"
+  integrity sha512-U7PSIwF7g/S/IjaxffPixFXch5amy0vrusM8E8Mb4hjJeLbT/ONv0R3Q+rj+3Woql7wcD6DE3kAAM/gY1jwM3A==
   dependencies:
     "@floating-ui/dom" "^1.0.0"
 
@@ -1268,10 +1268,10 @@
   resolved "https://registry.yarnpkg.com/@tiptap/extension-dropcursor/-/extension-dropcursor-3.20.3.tgz#f06bd983526be34823f0cfbb320a263a3465229d"
   integrity sha512-KupPvqQpZe+ezjJ0h6spN6D6mfYr5+r36B8DCS9+OmgjIWnwvXWCdvkLpdeJ/N1nCfBewBbsdnZLJ7aitpaYWQ==
 
-"@tiptap/extension-floating-menu@3.35.2":
-  version "3.35.2"
-  resolved "https://registry.yarnpkg.com/@tiptap/extension-floating-menu/-/extension-floating-menu-3.35.2.tgz#a519a85730dfd09ca0709bbec63fcb068dd578eb"
-  integrity sha512-FRsHNpRIiShDONXZVNY+nkbgW49l0Li4YtrCn4DjkKHS6LCA+6vMwisg97wELm62f+wkbr/9tON0OkIpefTnCg==
+"@tiptap/extension-floating-menu@3.35.3":
+  version "3.35.3"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-floating-menu/-/extension-floating-menu-3.35.3.tgz#50dbe3af55d38cfc2568e5b2f7732faa5b0cf623"
+  integrity sha512-Lu8Y91DPQ8VwuoGmyB3eNOFRQVKEBNoIN+oEjLtCgp/FwYbredTpWxYRFUYTpWP5gdyd2dSPBO9v5slE25Ly0w==
 
 "@tiptap/extension-gapcursor@^3.20.3":
   version "3.20.3"
@@ -1459,13 +1459,13 @@
   resolved "https://registry.yarnpkg.com/@tiptap/suggestion/-/suggestion-3.35.3.tgz#55d52326598f1d5637f86563da99dc48b6f45f2d"
   integrity sha512-GU6rHt+ZOaadNd8QJcj4MfN9EEoe6NpxwiZ/edW6960zh6ejbglWXmYVN7qsWMIxUAVGnTrTGqKTqANJRaw+BQ==
 
-"@tiptap/vue-3@^3.11.0", "@tiptap/vue-3@^3.35.2":
-  version "3.35.2"
-  resolved "https://registry.yarnpkg.com/@tiptap/vue-3/-/vue-3-3.35.2.tgz#333b70e50452dee64d5694fc858daa3314edff93"
-  integrity sha512-byVuj3obloIBqBVbAx+1bXPIl0NCBvk1oa0MiFa4AYgW+pB+P2TZ8pyVeq63ItsEILXCjz3PHmpmeMOER+QLpA==
+"@tiptap/vue-3@^3.11.0", "@tiptap/vue-3@^3.35.3":
+  version "3.35.3"
+  resolved "https://registry.yarnpkg.com/@tiptap/vue-3/-/vue-3-3.35.3.tgz#cdceb0b37e16e82a019ca3a4b5830bc5ea1c8cc5"
+  integrity sha512-sQJ5qg0FcsqgwRtbGKkdAqsOe/0iEfTyXxVpPZ0wLxwwQoQcMAmeiHyJ2kQ4N63E5tG4KsOT55xqohRsVT5T1A==
   optionalDependencies:
-    "@tiptap/extension-bubble-menu" "3.35.2"
-    "@tiptap/extension-floating-menu" "3.35.2"
+    "@tiptap/extension-bubble-menu" "3.35.3"
+    "@tiptap/extension-floating-menu" "3.35.3"
 
 "@types/argparse@1.0.38":
   version "1.0.38"
@@ -3895,11 +3895,6 @@ muggle-string@^0.4.1:
   resolved "https://registry.yarnpkg.com/muggle-string/-/muggle-string-0.4.1.tgz#3b366bd43b32f809dc20659534dd30e7c8a0d328"
   integrity sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==
 
-muggle-string@^1.0.6:
-  version "1.0.6"
-  resolved "https://registry.yarnpkg.com/muggle-string/-/muggle-string-1.0.6.tgz#0e2fec9edf4a67061ddb501b7c9941a0fbb17e9d"
-  integrity sha512-kB/+YLCZXJP3ippQ1c3NG376og/Qz+pfojyYHKFQYf+2b43HJwGDy9tEY3HQfeAcrwqiuYg/Oe1ICQeNSviDTw==
-
 mz@^2.7.0:
   version "2.7.0"
   resolved "https://registry.yarnpkg.com/mz/-/mz-2.7.0.tgz#95008057a56cafadc2bc63dde7f9ff6955948e32"
@@ -5559,10 +5554,10 @@ vue-demi@^0.13.11:
   resolved "https://registry.yarnpkg.com/vue-demi/-/vue-demi-0.13.11.tgz#7d90369bdae8974d87b1973564ad390182410d99"
   integrity sha512-IR8HoEEGM65YY3ZJYAjMlKygDQn25D5ajNFNoKh9RSDMQtlzCxtfQjdQgv9jjK+m3377SsJXY8ysq8kLCZL25A==
 
-vue-router@^5.7.5:
-  version "5.7.5"
-  resolved "https://registry.yarnpkg.com/vue-router/-/vue-router-5.7.5.tgz#186cb537b6cc0f1921c898acebf594acec4a9e2f"
-  integrity sha512-2YSXFB/NjIGlWH47gca4tnNlxDWJkK7pcFRvHZMCCiBY3oVWQ4Yk6l2DtP22Bw8Qy5ZPVgYS4+04TaOTPsWiVQ==
+vue-router@^5.7.6:
+  version "5.7.6"
+  resolved "https://registry.yarnpkg.com/vue-router/-/vue-router-5.7.6.tgz#46817b021283edfed7e8ef3d99f857687a682248"
+  integrity sha512-bOdyiLOAwf+f5Kzr65M3Ab72mNpLc1mSrS0G+Bq0isu0wxK8D4aYVQLW/jac1s5NRn0+nEYwqEH66PTEWxpu2g==
   dependencies:
     "@vue-macros/common" "^3.1.4"
     "@vue/devtools-api" "^8.2.1"
@@ -5572,7 +5567,6 @@ vue-router@^5.7.5:
     local-pkg "^2.0.0"
     magic-string "^1.4.5"
     mlly "^1.8.2"
-    muggle-string "^1.0.6"
     nostics "^1.4.0"
     pathe "^2.0.3"
     picomatch "^4.0.7"
