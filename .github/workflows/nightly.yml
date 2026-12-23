@@ -18,7 +18,7 @@ jobs:
       actions: write
       issues: write
       id-token: write # app-nightly's push to a niks3 binary cache (S15); its integration job asks for it
-    uses: Avunu/frappe-nix/.github/workflows/app-nightly.yml@7d5ae5cbe6b9707bcfa310e412e9cb91f3047a26 # v3.1.2
+    uses: Avunu/frappe-nix/.github/workflows/app-nightly.yml@ee465d8b621c637985ac9507a91a6a585309573c # v3.1.3
     with:
       app: employee_timeclock
       integration-branch: develop
