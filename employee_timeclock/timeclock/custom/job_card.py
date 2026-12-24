@@ -31,7 +31,7 @@ class TimeclockJobCard(BaseJobCard):
 					log.employee = ""
 		super().before_validate()
 
-	def get_overlap_for(self, args, open_job_cards=None):
+	def get_overlap_for(self, args, open_job_cards=None, **kwargs):
 		# The timeclock closes an employee's open timers before starting a new one, so its
 		# saves skip the overlap check; upstream can otherwise reject a stop and leave the
 		# timer open. Desk edits keep the check.
@@ -40,7 +40,7 @@ class TimeclockJobCard(BaseJobCard):
 		# Upstream calls get_open_job_cards unconditionally, which causes a false OverlapError
 		# when employee is an empty string. Only run the check when employee is set.
 		if args.get("employee"):
-			return super().get_overlap_for(args, open_job_cards)
+			return super().get_overlap_for(args, open_job_cards, **kwargs)
 		return []
 
 	def validate_sequence_id(self):

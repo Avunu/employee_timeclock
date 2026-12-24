@@ -124,6 +124,12 @@ class TestTimeclockJobCard(JobTimeclockTestCase):
 
 		self.assertTrue(overlap)
 
+	def test_overlap_check_takes_upstreams_include_running(self) -> None:
+		"""ERPNext 16's validate_time_logs passes include_running."""
+		args = frappe._dict(employee="any", from_time=_at("08:00"), to_time=_at("09:00"))
+
+		self.assertFalse(self.card.get_overlap_for(args, open_job_cards=None, include_running=True))
+
 	def test_sequence_is_not_enforced_before_any_qty_is_completed(self) -> None:
 		"""A later operation can log time while an earlier one has nothing completed (v15 rule)."""
 		pending = frappe._dict(
