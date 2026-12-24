@@ -71,3 +71,14 @@ class TestAnonymousKiosk(IntegrationTestCase):
 			with patch.dict(frappe.local.conf, {anonymous_kiosk.CONFIG_KEY: 1}):
 				anonymous_kiosk.before_request()
 				self.assertEqual(len(frappe.guest_methods), len(anonymous_kiosk.GUEST_METHODS))
+
+	def test_migrate_clears_the_web_forms_login_only_when_on(self) -> None:
+		with patch.object(frappe.db, "set_value") as set_value:
+			with patch.dict(frappe.local.conf, clear=False):
+				frappe.local.conf.pop(anonymous_kiosk.CONFIG_KEY, None)
+				anonymous_kiosk.after_migrate()
+			set_value.assert_not_called()
+
+			with patch.dict(frappe.local.conf, {anonymous_kiosk.CONFIG_KEY: 1}):
+				anonymous_kiosk.after_migrate()
+			set_value.assert_called_once_with("Web Form", "employee-timelog", "login_required", 0)
