@@ -11,11 +11,12 @@ from frappe.query_builder.functions import Sum
 from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, get_first_day_of_week, getdate, now, now_datetime, today
 
+from employee_timeclock import anonymous_kiosk
 from employee_timeclock.kiosk import (
 	DEVICE_ID,
-	KIOSK_SCAN_LIMIT,
 	KIOSK_SCAN_WINDOW,
 	require_kiosk_role,
+	scan_limit,
 	verify_badge,
 )
 from employee_timeclock.timeclock.custom.employee import Employee
@@ -203,7 +204,7 @@ def record_punch(
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=KIOSK_SCAN_LIMIT, seconds=KIOSK_SCAN_WINDOW)
+@rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
 def submit_checkin(
 	badge: str, time: str, log_type: str | None = None, manual_override: int | bool = 0
 ) -> KioskPunch:
@@ -230,7 +231,7 @@ def submit_checkin(
 		frappe.RateLimitExceededError: Too many scans from this client.
 	"""
 	require_kiosk_role()
-	employee = verify_badge(badge)
+	employee = anonymous_kiosk.employee_by_id(badge) or verify_badge(badge)
 	recorded = record_punch(employee, time, log_type=log_type, manual_override=manual_override)
 	employee_name, weekly_hours = get_weekly_hours(employee)
 	return KioskPunch(log_type=recorded, employee_name=str(employee_name), weekly_hours=float(weekly_hours))
