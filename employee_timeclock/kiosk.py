@@ -23,6 +23,8 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
+from employee_timeclock import anonymous_kiosk
+
 KIOSK_ROLE = "Timeclock Kiosk"
 """The role a kiosk's user holds. Shipped as a fixture (employee_timeclock/fixtures/role.json)."""
 
@@ -61,12 +63,19 @@ class IssuedBadge(TypedDict):
 	issued_on: str
 
 
+def scan_limit() -> int:
+	"""Return the scans allowed per client IP and window on this site."""
+	return anonymous_kiosk.SCAN_LIMIT if anonymous_kiosk.enabled() else KIOSK_SCAN_LIMIT
+
+
 def require_kiosk_role() -> None:
 	"""Refuse the request unless the session user holds the Timeclock Kiosk role.
 
 	Raises:
 		frappe.PermissionError: The user is Guest or lacks the role.
 	"""
+	if anonymous_kiosk.enabled():
+		return
 	frappe.only_for(KIOSK_ROLE)
 
 
@@ -172,7 +181,7 @@ def refuse_web_form_checkin(doc: object, method: str | None = None) -> None:
 
 def require_login_page() -> None:
 	"""Send Guest to the login page, then back to the page they asked for."""
-	if frappe.session.user == "Guest":
+	if frappe.session.user == "Guest" and not anonymous_kiosk.enabled():
 		path = getattr(frappe.local, "path", "") or ""
 		frappe.local.flags.redirect_location = f"/login?redirect-to=/{path.lstrip('/')}"
 		raise frappe.Redirect

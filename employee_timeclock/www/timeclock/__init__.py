@@ -12,11 +12,11 @@ from frappe.utils import now_datetime
 
 from employee_timeclock.auth import get_token_secret
 from employee_timeclock.kiosk import (
-	KIOSK_SCAN_LIMIT,
 	KIOSK_SCAN_WINDOW,
 	KioskAuthenticationError,
 	require_kiosk_role,
 	resolve_badge,
+	scan_limit,
 	verify_badge,
 )
 from employee_timeclock.timeclock.api import KioskPunch, get_weekly_hours, record_punch
@@ -73,7 +73,7 @@ def parse_kiosk_time(text: object) -> datetime.datetime | None:
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=KIOSK_SCAN_LIMIT, seconds=KIOSK_SCAN_WINDOW)
+@rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
 def punch(
 	badge: str, time: str | None = None, log_type: str | None = None, punch_id: str | None = None
 ) -> KioskPunchResult:
@@ -190,7 +190,7 @@ def _resync_workdays(punch_ids: list[str]) -> None:
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=KIOSK_SCAN_LIMIT, seconds=KIOSK_SCAN_WINDOW)
+@rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
 def sync_punches(punches: list[dict[str, Any]]) -> SyncAnswer:
 	"""Record the punches a kiosk queued while it was offline, oldest first.
 
@@ -250,7 +250,7 @@ def refresh_token(employee_id: str) -> str:
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=KIOSK_SCAN_LIMIT, seconds=KIOSK_SCAN_WINDOW)
+@rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
 def authenticate_employee(rfid: str) -> dict[str, Any]:
 	"""
 	Authenticate an employee by their badge, at a Timeclock Kiosk.
