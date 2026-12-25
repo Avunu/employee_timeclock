@@ -82,3 +82,7 @@ override_whitelisted_methods = {
 	"timeclock.www.timeclock.log_out_employee": "employee_timeclock.www.timeclock.log_out_employee",
 }
 # frappe-nix:rename-shim-end
+
+# Kiosks without a login: off unless the site config turns them on (anonymous_kiosk.py)
+before_request = ["employee_timeclock.anonymous_kiosk.before_request"]
+after_migrate = ["employee_timeclock.anonymous_kiosk.after_migrate"]
