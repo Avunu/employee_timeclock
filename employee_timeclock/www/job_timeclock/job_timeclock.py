@@ -17,11 +17,11 @@ from frappe.utils.data import get_datetime
 
 from employee_timeclock.auth import get_token_secret
 from employee_timeclock.kiosk import (
-	KIOSK_SCAN_LIMIT,
 	KIOSK_SCAN_WINDOW,
 	KioskAuthenticationError,
 	require_kiosk_role,
 	resolve_badge,
+	scan_limit,
 )
 from employee_timeclock.timeclock.custom.employee_checkin import EmployeeCheckin, insert_punch
 from employee_timeclock.timeclock.custom.job_card import TimeclockJobCard
@@ -239,7 +239,7 @@ def refresh_token(employee_id: str) -> str:
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=KIOSK_SCAN_LIMIT, seconds=KIOSK_SCAN_WINDOW)
+@rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
 def authenticate_employee(rfid: str) -> AuthenticateEmployeeResponse:
 	"""
 	Authenticate an employee by their badge, at a Timeclock Kiosk.
@@ -1367,7 +1367,7 @@ def _running_machine_timers() -> list[MachineTimer]:
 
 
 @frappe.whitelist()
-@rate_limit(limit=KIOSK_SCAN_LIMIT, seconds=KIOSK_SCAN_WINDOW)
+@rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
 def get_offline_snapshot() -> OfflineSnapshot:
 	"""Everything a tablet keeps to show the tracker while offline.
 
@@ -1516,7 +1516,7 @@ def _end_at_next_log(start_id: str) -> None:
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=KIOSK_SCAN_LIMIT, seconds=KIOSK_SCAN_WINDOW)
+@rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
 def sync_timer_events(events: list[dict[str, Any]]) -> SyncTimerEventsResponse:
 	"""Record the timer events a tablet queued while it was offline, oldest first.
 
