@@ -12,7 +12,7 @@ frappe.ui.form.on("Job Card", {
 			time_logs_grid.df.on_setup = function (grid) {
 				grid.setup_user_defined_columns = function () {
 					const is_machine_time = frm.doc.is_machine_time;
-					this.user_defined_columns = [
+					const columns = [
 						frappe.meta.get_docfield("Job Card Time Log", is_machine_time ? "machine_operator" : "employee"),
 						frappe.meta.get_docfield("Job Card Time Log", "from_time"),
 						frappe.meta.get_docfield("Job Card Time Log", "to_time"),
@@ -24,6 +24,7 @@ frappe.ui.form.on("Job Card", {
 							df.columns = df.columns || 2;
 							return df;
 						});
+					this.user_defined_columns = /** @type {import("frappe-types").GridDocField[]} */ (columns);
 				};
 			};
 			time_logs_grid.refresh();
