@@ -29,3 +29,8 @@ allowBuilds:
   core-js: false
   esbuild: false
   vue-demi: true
+# Sass looks the packages behind @carbon/react (@carbon/styles, @ibm/plex) up in the top-level
+# node_modules, so they are linked there.
+publicHoistPattern:
+  - "@carbon/*"
+  - "@ibm/*"
