@@ -210,11 +210,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798146409,
-        "narHash": "sha256-lRJGVH9z8eb+AyUhpt3I0pzuQ9ABrS3h6TMrUfpC6HY=",
+        "lastModified": 1798254285,
+        "narHash": "sha256-5kjjBbPH9sAanRmjLtHjs2e+Z9K1jnEx5wt7TuFucp0=",
         "owner": "Avunu",
         "repo": "frappe-nix",
-        "rev": "5326e461bba130dc154bfef4d6794cc2f0a0fa46",
+        "rev": "491b5bf5a5edc1f04326109ee1dbacf76df552eb",
         "type": "github"
       },
       "original": {
