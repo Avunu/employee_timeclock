@@ -3,7 +3,7 @@ title: Develop Employee Timeclock
 description: Set up the dev shell, build the kiosks, run the Python tests and front-end checks, and see what CI and the release flow do.
 nav_title: Development
 order: 9
-updated: 2026-11-02
+updated: 2026-12-26
 ---
 
 This page is for people changing the app. [How it works](architecture.md) explains the design behind the code.
@@ -99,7 +99,11 @@ There are no JavaScript unit tests. `pnpm typecheck`, `pnpm lint` and `pnpm form
 
 ## Continuous integration and releases
 
-`.github/workflows/ci.yml` is managed by frappe-nix and runs the shared quality gates on every pull request, every push to `main` and once a day, as checks named `ci / lint`, `ci / typecheck`, `ci / test` and `ci / marketplace`. `pr-policy.yml` checks a pull request's base, title and commits; `nightly.yml` runs the integration suites each night; `deps.yml` relocks after a dependency bump; and `release.yml` runs release-please, which writes `CHANGELOG.md` and moves the `version-16` branch forward on a release. The [app standards documentation](https://docs.avunu.net/frappe-nix/docs/app-standards/) describes each.
+`.github/workflows/ci.yml` is managed by frappe-nix and runs the shared quality gates on every pull request, every push to `develop` or `version-16-hotfix` and once a day, as checks named `ci / lint`, `ci / typecheck`, `ci / test` and `ci / marketplace`. `pr-policy.yml` checks a pull request's base, title and commits; `nightly.yml` runs the integration suites each night; `deps.yml` relocks after a dependency bump; and `release.yml` runs release-please, which writes `CHANGELOG.md` and moves the `version-16` branch forward on a release. The [app standards documentation](https://docs.avunu.net/frappe-nix/docs/app-standards/) describes each.
+
+`develop` follows Frappe's `develop` (17) and makes no releases. `version-16-hotfix` is the Frappe 16 line, and a merged pull request on either branch is [carried to the other](https://docs.avunu.net/frappe-nix/docs/app-standards/ports/).
+
+Send a change to `develop`, unless it only applies to Frappe 16. Fixes, features and documentation are carried over once they merge; dependency and CI changes are not. A breaking change stays on `develop`. Add the `no-port` label before merging to keep a change on one branch.
 
 `.pre-commit-config.yaml` is managed by frappe-nix too. It runs ruff and ssort on Python, oxlint, oxfmt and stylelint on the front end, workflow and shell linting, the conventional-commit check and Frappe's own checks (copyright headers, patches, doctype types, customizations).
 

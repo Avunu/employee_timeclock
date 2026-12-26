@@ -180,7 +180,7 @@ def record_punch(
 	if cint(manual_override):
 		if log_type not in ("IN", "OUT"):
 			frappe.throw(_("Choose Clock In or Clock Out."))
-		next_log_type = cast(Literal["IN", "OUT"], log_type)
+		next_log_type = log_type
 	else:
 		next_log_type = determine_next_log_type(employee, punched_at)
 

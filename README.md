@@ -12,9 +12,8 @@ For license information, please see license.txt-->
 Badge-scan timeclock kiosks and job-card time tracking for ERPNext and HRMS
 
 [![CI](https://github.com/Avunu/employee_timeclock/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Avunu/employee_timeclock/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Avunu/employee_timeclock)](https://github.com/Avunu/employee_timeclock/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](license.txt)
-[![Frappe v16](https://img.shields.io/badge/Frappe-v16-blue)](https://github.com/frappe/frappe/tree/version-16)
+[![Frappe v17](https://img.shields.io/badge/Frappe-v17-blue)](https://github.com/frappe/frappe/tree/develop)
 [![Documentation](https://img.shields.io/badge/docs-docs.avunu.net-blue)](https://docs.avunu.net/employee-timeclock/)
 
 <picture>
@@ -47,14 +46,14 @@ Full documentation: [docs.avunu.net/employee-timeclock/docs/](https://docs.avunu
 
 ## Compatibility
 
-| Frappe | Branch       |
-| ------ | ------------ |
-| v16    | `version-16` |
+| Frappe | Branch    |
+| ------ | --------- |
+| v17    | `develop` |
 
-| Requires                                     | Version            |
-| -------------------------------------------- | ------------------ |
-| [erpnext](https://github.com/frappe/erpnext) | `>=16.0.0,<17.0.0` |
-| [hrms](https://github.com/frappe/hrms)       | `>=16.0.0,<17.0.0` |
+| Requires                                     | Version                |
+| -------------------------------------------- | ---------------------- |
+| [erpnext](https://github.com/frappe/erpnext) | `>=17.0.0-dev,<18.0.0` |
+| [hrms](https://github.com/frappe/hrms)       | `>=17.0.0-dev,<18.0.0` |
 
 <!-- frappe-nix:end compatibility -->
 
@@ -63,7 +62,7 @@ Full documentation: [docs.avunu.net/employee-timeclock/docs/](https://docs.avunu
 ## Installation
 
 ```bash
-bench get-app https://github.com/Avunu/employee_timeclock --branch version-16
+bench get-app https://github.com/Avunu/employee_timeclock --branch develop
 bench --site <site> install-app employee_timeclock
 ```
 
