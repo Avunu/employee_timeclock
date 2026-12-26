@@ -29,6 +29,7 @@ from erpnext.manufacturing.doctype.workstation.workstation import Workstation
 from erpnext.setup.doctype.employee.employee import Employee
 from erpnext.stock.doctype.item.item import Item
 from frappe.tests import IntegrationTestCase
+from frappe.tests.classes.context_managers import change_settings
 from frappe.utils import add_to_date, now_datetime, random_string
 from frappe.utils.password import get_encryption_key
 from frappe.utils.redis_wrapper import RedisWrapper
@@ -263,6 +264,7 @@ class JobTimeclockTestCase(IntegrationTestCase):
 					"bom_no": cls._test_bom.name,
 					"status": "Not Started",
 					"company": company,
+					"source_warehouse": warehouse,
 					"wip_warehouse": warehouse,
 					"fg_warehouse": warehouse,
 				}
@@ -301,6 +303,11 @@ class JobTimeclockTestCase(IntegrationTestCase):
 		get_encryption_key()
 		frappe.set_user("Administrator")
 		make_kiosk_user()
+		# ERPNext 17 counts the job cards of an operation against the quantity ordered, and the tests
+		# make several of their own
+		cls.enterClassContext(
+			change_settings("Manufacturing Settings", overproduction_percentage_for_work_order=1000)
+		)
 		cls._create_test_fixtures()
 
 	@classmethod
