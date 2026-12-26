@@ -704,7 +704,7 @@
       },
       "original": {
         "owner": "Avunu",
-        "ref": "main",
+        "ref": "release",
         "repo": "frappe-standards-profile",
         "type": "github"
       }
