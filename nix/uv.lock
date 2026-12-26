@@ -983,7 +983,7 @@ wheels = [
 [[package]]
 name = "frappe-runtime"
 version = "0.1.0"
-source = { git = "https://github.com/Avunu/frappe-nix?subdirectory=runtime#5326e461bba130dc154bfef4d6794cc2f0a0fa46" }
+source = { git = "https://github.com/Avunu/frappe-nix?subdirectory=runtime#491b5bf5a5edc1f04326109ee1dbacf76df552eb" }
 dependencies = [
     { name = "a2wsgi" },
     { name = "httpx" },
