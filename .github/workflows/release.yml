@@ -20,7 +20,7 @@ jobs:
       pull-requests: write
       actions: write
       checks: read
-    uses: Avunu/frappe-nix/.github/workflows/app-release.yml@491b5bf5a5edc1f04326109ee1dbacf76df552eb # v3.2.0
+    uses: Avunu/frappe-nix/.github/workflows/app-release.yml@6343e54946e3d1e2b2f10b18cf164651cbe03daf # v3.3.0
     with:
       app: employee_timeclock
       integration-branch: develop
