@@ -240,7 +240,7 @@ def refresh_token(employee_id: str) -> str:
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
-def authenticate_employee(rfid: str) -> AuthenticateEmployeeResponse:
+def authenticate_employee(rfid: str) -> dict[str, Any]:
 	"""
 	Authenticate an employee by their badge, at a Timeclock Kiosk.
 
@@ -368,7 +368,7 @@ def _resolve_employee(token: str | None = None) -> tuple[str, str | None]:
 
 
 @frappe.whitelist()
-def log_in_employee(time: str, token: str | None = None) -> EmployeeCheckinResponse:
+def log_in_employee(time: str, token: str | None = None) -> dict[str, Any]:
 	"""
 	Log an employee's clock-in (IN) time.
 
@@ -407,7 +407,7 @@ def log_in_employee(time: str, token: str | None = None) -> EmployeeCheckinRespo
 
 
 @frappe.whitelist()
-def log_out_employee(time: str, token: str | None = None) -> EmployeeCheckinResponse:
+def log_out_employee(time: str, token: str | None = None) -> dict[str, Any]:
 	"""
 	Log an employee's clock-out (OUT) time.
 
@@ -498,7 +498,7 @@ def _open_work_orders() -> list[WorkOrder]:
 
 @frappe.whitelist()
 @rate_limit(limit=2, seconds=1)
-def get_work_orders(token: str | None = None) -> GetWorkOrdersResponse:
+def get_work_orders(token: str | None = None) -> dict[str, Any]:
 	"""
 	Retrieve all active work orders for display in the job timeclock.
 
@@ -640,9 +640,7 @@ def _operations_of(
 
 @frappe.whitelist()
 @rate_limit(limit=4, seconds=1)
-def get_operations(
-	work_order: str, workstations: str = "[]", token: str | None = None
-) -> GetOperationsResponse:
+def get_operations(work_order: str, workstations: str = "[]", token: str | None = None) -> dict[str, Any]:
 	"""
 	Retrieve all operations for a work order with aggregated time totals.
 
@@ -784,7 +782,7 @@ def _close_open_timers_on_employee(
 
 
 @frappe.whitelist()
-def get_active_timer(token: str | None = None) -> GetActiveTimerResponse:
+def get_active_timer(token: str | None = None) -> dict[str, Any]:
 	"""
 	Get the currently running labor timer for the authenticated employee.
 
@@ -959,7 +957,7 @@ def start_timer(
 	is_corrective: bool = False,
 	token: str | None = None,
 	event_id: str | None = None,
-) -> StartTimerResponse:
+) -> dict[str, Any]:
 	"""
 	Start a timer on a job card (regular or corrective).
 
@@ -1019,7 +1017,7 @@ def stop_timer(
 	token: str | None = None,
 	event_id: str | None = None,
 	**_kwargs: Any,
-) -> StopTimerResponse:
+) -> dict[str, Any]:
 	"""
 	Stop the running labor timer for an employee.
 
@@ -1067,7 +1065,7 @@ def stop_timer(
 
 
 @frappe.whitelist()
-def get_user_session_employee() -> UserSessionEmployee:
+def get_user_session_employee() -> dict[str, Any]:
 	"""
 	Check if a user is logged into the ERP system.
 
@@ -1103,7 +1101,7 @@ def get_user_session_employee() -> UserSessionEmployee:
 
 @frappe.whitelist()
 @rate_limit(limit=4, seconds=1)
-def get_workstations() -> GetWorkstationsResponse:
+def get_workstations() -> dict[str, Any]:
 	"""
 	Retrieve all workstations for the workstation selector dropdown.
 
@@ -1121,7 +1119,7 @@ def get_workstations() -> GetWorkstationsResponse:
 
 
 @frappe.whitelist()
-def get_device_info() -> GetDeviceInfoResponse:
+def get_device_info() -> dict[str, Any]:
 	"""Return the requesting client's IP address and MAC address.
 
 	The IP is read from the incoming request.  The MAC address is resolved
@@ -1144,7 +1142,7 @@ def get_device_info() -> GetDeviceInfoResponse:
 
 @frappe.whitelist()
 @rate_limit(limit=4, seconds=1)
-def get_machine_timers(token: str | None = None) -> GetMachineTimersResponse:
+def get_machine_timers(token: str | None = None) -> dict[str, Any]:
 	"""Return all active machine timers visible to the authenticated employee.
 
 	An employee only sees a machine timer when the timer's operation belongs to
@@ -1292,7 +1290,7 @@ def stop_machine_timer(
 	end_time: datetime,
 	token: str | None = None,
 	event_id: str | None = None,
-) -> StopMachineTimerResponse:
+) -> dict[str, Any]:
 	"""Stop a specific machine timer.
 
 	Finds the open time log for the machine employee on the given
@@ -1368,7 +1366,7 @@ def _running_machine_timers() -> list[MachineTimer]:
 
 @frappe.whitelist()
 @rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
-def get_offline_snapshot() -> OfflineSnapshot:
+def get_offline_snapshot() -> dict[str, Any]:
 	"""Everything a tablet keeps to show the tracker while offline.
 
 	Taken before anyone badges in, so it holds no employee's own totals: every open work order, all
@@ -1517,7 +1515,7 @@ def _end_at_next_log(start_id: str) -> None:
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=scan_limit, seconds=KIOSK_SCAN_WINDOW)
-def sync_timer_events(events: list[dict[str, Any]]) -> SyncTimerEventsResponse:
+def sync_timer_events(events: list[dict[str, Any]]) -> dict[str, Any]:
 	"""Record the timer events a tablet queued while it was offline, oldest first.
 
 	Each event is ``{id, action, badge?, employee?, work_order?, operation?, time, is_corrective?}``,
@@ -1556,9 +1554,7 @@ def sync_timer_events(events: list[dict[str, Any]]) -> SyncTimerEventsResponse:
 
 
 @frappe.whitelist()
-def submit_jobcard(
-	jobCard: dict[str, Any], complete_time: str, token: str | None = None
-) -> SubmitJobCardResponse:
+def submit_jobcard(jobCard: dict[str, Any], complete_time: str, token: str | None = None) -> dict[str, Any]:
 	"""
 	Complete and submit a job card by closing all open time logs.
 
