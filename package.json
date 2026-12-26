@@ -9,7 +9,7 @@
 		"build": "VITE_APP=job_timeclock vite build && node scripts/vite-register.mjs",
 		"build:job_timeclock": "VITE_APP=job_timeclock vite build",
 		"dev:job_timeclock": "VITE_APP=job_timeclock vite build --watch",
-		"upgrade": "npx npm-check-updates -u && yarn install && npx yarn-audit-fix && yarn add -D tailwindcss@^3.4",
+		"upgrade": "npx npm-check-updates -u && pnpm install && pnpm audit; pnpm add -D tailwindcss@^3.4",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
 		"lint": "oxlint",
@@ -18,7 +18,7 @@
 		"typecheck": "tsc --build tsconfig.solution.json && node scripts/vue-tsc.cjs --noEmit -p tsconfig.json && tsc -p tsconfig.react.json && vitest run --coverage",
 		"lint:py": "uv run --frozen --project tools ruff check . && uv run --frozen --project tools ruff format --check .",
 		"typecheck:py": "uv run --frozen --project tools ty check --python \"${FRAPPE_BENCH_ROOT:-.frappe-nix/bench}/env\"",
-		"check": "yarn -s format:check && yarn -s lint && yarn -s lint:css && yarn -s typecheck"
+		"check": "pnpm -s run format:check && pnpm -s run lint && pnpm -s run lint:css && pnpm -s run typecheck"
 	},
 	"dependencies": {
 		"@carbon/react": "^1.123.0",
@@ -102,10 +102,15 @@
 		"vitest": "^5.1.2",
 		"vue-tsc": "^3.4.1"
 	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0"
+		}
+	},
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "yarn@1.22.22",
 	"frappe": {
 		"major": "16",
 		"branch": "version-16"

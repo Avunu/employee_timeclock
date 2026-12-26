@@ -36,6 +36,7 @@ class WorkdayManagementReport extends ReportView {
 		/** @type {string[]} */
 		this.link_title_doctype_fields = [];
 
+		/** @type {[fieldname: string, doctype: string][]} */
 		this.fields = [
 			["name", "Workday"],
 			["employee_name", "Workday"],
@@ -57,6 +58,7 @@ class WorkdayManagementReport extends ReportView {
 			["check_in_7", "Workday"],
 			["check_out_7", "Workday"],
 		];
+		/** @type {import("frappe-types").ListFilterTuple[]} */
 		this.filters = [
 			// Optional filters for the list
 			["Workday", "date", ">=", frappe.datetime.add_days(frappe.datetime.get_today(), -7)],
@@ -170,12 +172,14 @@ class WorkdayManagementReport extends ReportView {
 	setup_sort_selector() {
 		const filter_area = this.filter_area;
 		if (!filter_area) return;
+		/** @type {import("frappe-types").SortSelector} */
 		this.sort_selector = new WorkdaySortSelector({
 			parent: filter_area.$filter_list_wrapper,
 			doctype: this.doctype,
 			...(this.order_by === undefined ? {} : { args: this.order_by }),
 			onchange: this.on_sort_change.bind(this),
 		});
+		/** @type {import("frappe-types").GroupBy} */
 		this.group_by_control = new frappe.ui.GroupBy(this);
 	}
 

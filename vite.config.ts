@@ -8,7 +8,7 @@ import IconsResolver from "unplugin-icons/resolver";
 import Components from "unplugin-vue-components/vite";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
-import { existsSync } from "fs";
+import { existsSync, realpathSync } from "fs";
 import { createRequire } from "module";
 import type { Plugin, ResolvedConfig } from "vite";
 
@@ -21,19 +21,29 @@ require("vue/compiler-sfc").registerTS(() => require("typescript6"));
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+// Where a package is installed for the files in `from`: the nearest node_modules above it. pnpm links
+// packages into node_modules, and a package's own dependencies are beside its real folder.
+function packageRoot(pkg: string, from: string): string | undefined {
+	for (let dir = from; ; dir = dirname(dir)) {
+		const link = resolve(dir, "node_modules", pkg);
+		if (existsSync(link)) return realpathSync(link);
+		if (dir === dirname(dir)) return undefined;
+	}
+}
+
 // @tiptap v3 ships source-only (no dist/). This plugin resolves all @tiptap/*
 // imports to their TypeScript source so Rolldown can compile them directly.
 function tiptapSourcePlugin(): Plugin {
 	return {
 		name: "tiptap-source-resolve",
 		enforce: "pre",
-		resolveId(id) {
+		resolveId(id, importer) {
 			if (!id.startsWith("@tiptap/")) return;
 			const m = id.match(/^(@tiptap\/[^/]+)(\/.*)?$/);
 			if (!m) return;
 			const [, pkg, subpath] = m;
-			const pkgRoot = resolve(__dirname, `node_modules/${pkg}`);
-			if (!existsSync(pkgRoot)) return;
+			const pkgRoot = packageRoot(pkg, __dirname) ?? (importer && packageRoot(pkg, dirname(importer)));
+			if (!pkgRoot) return;
 			const hasSrc = existsSync(resolve(pkgRoot, "src"));
 			const srcRoot = hasSrc ? resolve(pkgRoot, "src") : pkgRoot;
 			if (subpath) {
