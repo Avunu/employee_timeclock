@@ -19,6 +19,7 @@ Regressions:
 
 import datetime
 from typing import Any, cast
+from unittest.mock import patch
 
 import frappe
 from frappe.desk.query_report import run
@@ -30,10 +31,21 @@ from employee_timeclock.timeclock.test_api import _ensure_company
 # Monday to Friday of one week
 MONDAY = datetime.date(2021, 3, 1)
 FRIDAY = datetime.date(2021, 3, 5)
+QUERY_REPORT = "Workday Payroll Report"
 
 
 def _at(day: datetime.date, hour: int) -> datetime.datetime:
 	return datetime.datetime.combine(day, datetime.time(hour))
+
+
+def _run_query_report(report: str, filters: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Run a query report on this test's uncommitted rows.
+
+	Frappe 17 gives a query report a read-only transaction of its own and rolls it back, which would
+	refuse to start here, and then drop the rows.
+	"""
+	with patch.object(frappe.db, "begin"), patch.object(frappe.db, "rollback"):
+		return run(report, filters=filters or {})
 
 
 class TestHoursReports(IntegrationTestCase):
@@ -108,8 +120,9 @@ class TestHoursReports(IntegrationTestCase):
 
 	def _rows(self, report: str, filters: dict[str, Any] | None = None) -> list[dict[str, Any]]:
 		"""This test's rows of a report, the ones whose Employee is one of the two employees."""
-		result = cast(list[dict[str, Any]], run(report, filters=filters or {})["result"])
-		return [row for row in result if row.get("employee") in (self.first, self.second)]
+		result = _run_query_report(report, filters) if report == QUERY_REPORT else run(report, filters or {})
+		rows = cast(list[dict[str, Any]], result["result"])
+		return [row for row in rows if row.get("employee") in (self.first, self.second)]
 
 	def test_payroll_report_keeps_namesakes_apart_and_counts_the_end_date(self) -> None:
 		rows = self._rows("Payroll Report", {"start_date": MONDAY, "end_date": FRIDAY})
@@ -150,7 +163,7 @@ class TestHoursReports(IntegrationTestCase):
 		)
 
 	def test_workday_payroll_report_keeps_namesakes_apart(self) -> None:
-		rows = self._rows("Workday Payroll Report", {"start_date": MONDAY, "end_date": FRIDAY})
+		rows = self._rows(QUERY_REPORT, {"start_date": MONDAY, "end_date": FRIDAY})
 
 		self.assertEqual(
 			sorted((row["employee"], row["employee_name"], float(row["total_hours"])) for row in rows),
@@ -296,9 +309,7 @@ class TestHoursReportsPairShifts(IntegrationTestCase):
 			row
 			for row in cast(
 				list[dict[str, Any]],
-				run("Workday Payroll Report", filters={"start_date": days[0], "end_date": days[-1]})[
-					"result"
-				],
+				_run_query_report(QUERY_REPORT, {"start_date": days[0], "end_date": days[-1]})["result"],
 			)
 			if row.get("employee") == self.employee
 		]

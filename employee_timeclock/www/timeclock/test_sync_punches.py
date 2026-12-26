@@ -34,6 +34,7 @@ def _sync(punches: list[dict[str, Any]]) -> kiosk.SyncAnswer:
 class TestSyncPunches(IntegrationTestCase):
 	employee: str
 	rfid: str
+	earlier_logs: set[str]
 
 	@classmethod
 	def setUpClass(cls) -> None:
@@ -59,15 +60,25 @@ class TestSyncPunches(IntegrationTestCase):
 		frappe.delete_doc("Employee", cls.employee, force=True, ignore_permissions=True)
 		super().tearDownClass()
 
+	def _punch_logs(self) -> dict[str, str]:
+		"""What the latest logs of refused punches say, by the log's name."""
+		logs = frappe.get_all(
+			"Error Log",
+			filters={"method": ["like", "Timeclock: an offline punch%"]},
+			fields=["name", "error"],
+			order_by="creation desc",  # Frappe 17 returns only a page of a log
+		)
+		return {str(log.name): str(log.error) for log in logs}
+
 	def setUp(self) -> None:
 		frappe.set_user(make_kiosk_user())
 		cast(RedisWrapper, frappe.cache).delete_keys("rl:*")
+		self.earlier_logs = set(self._punch_logs())
 
 	def tearDown(self) -> None:
 		frappe.set_user("Administrator")
 		frappe.db.delete("Employee Checkin", {"employee": self.employee})
 		frappe.db.delete("Workday", {"employee": self.employee})
-		frappe.db.delete("Error Log", {"method": ["like", "Timeclock: an offline punch%"]})
 
 	def _checkins(self) -> list[dict[str, Any]]:
 		return frappe.get_all(
@@ -81,9 +92,8 @@ class TestSyncPunches(IntegrationTestCase):
 		return {result["id"]: result["status"] for result in answer["results"]}
 
 	def _rejection_logs(self) -> list[str]:
-		return frappe.get_all(
-			"Error Log", filters={"method": ["like", "Timeclock: an offline punch%"]}, pluck="error"
-		)
+		"""What this test logged. Frappe 17 keeps logs in their own database, which no test rolls back."""
+		return [error for name, error in self._punch_logs().items() if name not in self.earlier_logs]
 
 	def test_records_a_shift_at_the_times_it_was_scanned(self) -> None:
 		punch_in = _queued("07:00:00", self.rfid)
@@ -167,7 +177,7 @@ class TestSyncPunches(IntegrationTestCase):
 		_sync(
 			[
 				_queued("07:00:00", "NOT-A-BADGE"),
-				{"id": "malformed", "badge": self.rfid, "time": "7:30 AM"},
+				{"id": f"q-{random_string(10)}", "badge": self.rfid, "time": "7:30 AM"},
 				_queued("12:06:00", self.rfid),
 				{"id": "old", "badge": self.rfid, "time": str(add_to_date(NOON, days=-8))},
 				_queued("08:00:00", self.rfid, manual=1),
