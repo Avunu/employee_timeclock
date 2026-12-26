@@ -50,6 +50,9 @@ generated = [
 	"employee_timeclock/www/job_timeclock/src/types.ts",
 ]
 
+[tool.frappe-nix.metadata]
+package-manager = "" # app-owned: pnpm is pinned in devEngines.packageManager
+
 [tool.frappe-nix.js.oxfmt]
 # oxfmt parses Jinja ({{ colocated_js }}, {% include %}, {# #}) as HTML and JS and breaks the page.
 ignore = [
@@ -92,7 +95,7 @@ include = [
 	"employee_timeclock/www/job_timeclock/src/**",
 ]
 tsconfig = "tsconfig.react.json"
-# The kiosks' tests go here for `yarn check` and CI to run them: frappe-nix's own unit test script
+# The kiosks' tests go here for `pnpm check` and CI to run them: frappe-nix's own unit test script
 # is for node --test.
 check = "tsc -p tsconfig.react.json && vitest run --coverage"
 

@@ -1,0 +1,31 @@
+# pnpm 12 runs a dependency's install script only when it is allowed here. The scripts of the
+# @carbon and @ibm packages are all `ibmtelemetry`, which reports usage to IBM and builds nothing.
+# vue-demi's postinstall switches its entry points to the installed Vue 3, which the job tracker's
+# build needs. esbuild's only swaps its launcher for the binary its optional dependency already
+# installed, core-js's prints a message, and canvas's fetches a native library nothing here loads.
+allowBuilds:
+  "@carbon/colors": false
+  "@carbon/feature-flags": false
+  "@carbon/grid": false
+  "@carbon/icon-helpers": false
+  "@carbon/icons-react": false
+  "@carbon/layout": false
+  "@carbon/motion": false
+  "@carbon/react": false
+  "@carbon/styles": false
+  "@carbon/themes": false
+  "@carbon/type": false
+  "@carbon/utilities": false
+  "@ibm/plex": false
+  "@ibm/plex-mono": false
+  "@ibm/plex-sans": false
+  "@ibm/plex-sans-arabic": false
+  "@ibm/plex-sans-devanagari": false
+  "@ibm/plex-sans-hebrew": false
+  "@ibm/plex-sans-thai": false
+  "@ibm/plex-sans-thai-looped": false
+  "@ibm/plex-serif": false
+  canvas: false
+  core-js: false
+  esbuild: false
+  vue-demi: true
