@@ -186,6 +186,7 @@ def _work_orders(company: str, today: datetime.date) -> list[str]:
 						"qty": qty,
 						"bom_no": bom.name,
 						"company": company,
+						"source_warehouse": warehouse,
 						"wip_warehouse": warehouse,
 						"fg_warehouse": warehouse,
 						"planned_start_date": datetime.datetime.combine(

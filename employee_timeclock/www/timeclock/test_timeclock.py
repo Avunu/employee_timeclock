@@ -302,7 +302,10 @@ class TestTimeclockKiosk(IntegrationTestCase):
 		conf = cast(frappe._dict, frappe.local.conf)
 		key = conf.pop("encryption_key")
 		try:
-			with patch("frappe.installer.update_site_config") as save:
+			with (
+				patch("frappe.get_site_config", return_value=frappe._dict(conf)),
+				patch("frappe.installer.update_site_config") as save,
+			):
 				secret = auth.get_token_secret()
 			self.assertTrue(secret)
 			save.assert_called_once_with("encryption_key", secret)

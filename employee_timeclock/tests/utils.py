@@ -14,8 +14,8 @@ KIOSK_USER = "timeclock-kiosk@example.com"
 
 
 def ensure_user(email: str, roles: tuple[str, ...] = (), user_type: str = "Website User") -> str:
-	"""Create (once) a user holding exactly these roles."""
-	if not frappe.db.exists("User", email):
+	"""Create (once) a user holding exactly these roles. Frappe 17 no longer names users by address."""
+	if not frappe.db.get_value("User", {"email": email}):
 		frappe.get_doc(
 			{
 				"doctype": "User",
@@ -25,7 +25,8 @@ def ensure_user(email: str, roles: tuple[str, ...] = (), user_type: str = "Websi
 				"send_welcome_email": 0,
 			}
 		).insert(ignore_permissions=True)
-	user = cast(User, frappe.get_doc("User", email))
+	name = cast(str, frappe.db.get_value("User", {"email": email}))
+	user = cast(User, frappe.get_doc("User", name))
 	missing = [role for role in roles if role not in {r.role for r in user.get("roles")}]
 	if missing:
 		user.add_roles(*missing)

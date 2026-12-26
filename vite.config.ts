@@ -2,6 +2,9 @@
 // For license information, please see license.txt
 
 import { defineConfig } from "vite";
+import autoprefixer from "autoprefixer";
+import tailwindcss from "tailwindcss";
+import nesting from "tailwindcss/nesting";
 import Vue from "@vitejs/plugin-vue";
 import Icons from "unplugin-icons/vite";
 import IconsResolver from "unplugin-icons/resolver";
@@ -149,6 +152,13 @@ export default defineConfig({
 	],
 	define: {
 		"process.env.NODE_ENV": JSON.stringify("production"),
+	},
+	css: {
+		// Set here and not in a postcss.config file: PostCSS looks for one in every folder above, so the
+		// frontends of the apps in this repo's bench would build with it too.
+		postcss: {
+			plugins: [nesting(), tailwindcss({ config: resolve(__dirname, "tailwind.config.ts") }), autoprefixer()],
+		},
 	},
 	build: {
 		outDir: resolve(__dirname, "employee_timeclock/public/dist"),
