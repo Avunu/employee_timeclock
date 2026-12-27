@@ -13,7 +13,7 @@ from typing import cast
 from unittest.mock import patch
 
 import frappe
-from erpnext.manufacturing.doctype.job_card.job_card import JobCard, OperationSequenceError
+from erpnext.manufacturing.doctype.job_card.job_card import JobCard, OperationSequenceError, OverlapError
 from frappe.utils import get_datetime
 
 from employee_timeclock.timeclock.custom.job_card import TimeclockJobCard
@@ -107,6 +107,21 @@ class TestTimeclockJobCard(JobTimeclockTestCase):
 			[],
 		)
 
+	def test_overlapping_time_is_saved_by_the_timeclock_and_refused_on_the_desk(self) -> None:
+		self._log("08:00", "09:00")
+		self._log("08:30", "09:30")
+
+		with self.assertRaises(OverlapError):
+			self.card.save(ignore_permissions=True)
+
+		self.card.reload()
+		self._log("08:00", "09:00")
+		self._log("08:30", "09:30")
+		frappe.flags.in_timeclock = True
+		self.card.save(ignore_permissions=True)
+
+		self.assertEqual(len(self.card.time_logs), 2)
+
 	def test_overlap_check_runs_for_desk_edits(self) -> None:
 		"""A desk save with an employee runs upstream's check, which finds the overlapping log."""
 		self._log("08:00", "09:00")
@@ -125,7 +140,7 @@ class TestTimeclockJobCard(JobTimeclockTestCase):
 		self.assertTrue(overlap)
 
 	def test_overlap_check_passes_upstreams_extra_arguments_on(self) -> None:
-		"""Newer ERPNext 16 releases call it with include_running, which older ones do not have."""
+		"""ERPNext calls it with include_running when it checks the time logs."""
 		args = frappe._dict(employee="any", from_time=_at("08:00"), to_time=_at("09:00"))
 
 		with patch.object(JobCard, "get_overlap_for", return_value={}) as upstream:

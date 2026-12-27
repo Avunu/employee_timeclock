@@ -75,16 +75,16 @@
     "erpnext": {
       "flake": false,
       "locked": {
-        "lastModified": 1792084156,
-        "narHash": "sha256-2dARW04y0On+cjpDYQJqWmeLBGrDdllU+2bL7eSjj/I=",
+        "lastModified": 1798192731,
+        "narHash": "sha256-8QK4oxMD9uSPlYfUIQK6ukWtFM2sghrIBiOmdh+IHT8=",
         "owner": "frappe",
         "repo": "erpnext",
-        "rev": "5af6561f5aa48104559692fb4fd82f2580e8d338",
+        "rev": "d5f4810f81b1250d229af5ae7dd1edcd03afe748",
         "type": "github"
       },
       "original": {
         "owner": "frappe",
-        "ref": "version-16",
+        "ref": "develop",
         "repo": "erpnext",
         "type": "github"
       }
@@ -179,16 +179,16 @@
     "frappe": {
       "flake": false,
       "locked": {
-        "lastModified": 1791941270,
-        "narHash": "sha256-EzBCyevP9eGmOXAlr0W9qkeMhdTz1zghNuJAsus9V94=",
+        "lastModified": 1798294230,
+        "narHash": "sha256-3GUCxlO+6aCtLOfh/BXVCvn+ItAX7QqrgNDnq8dWE7c=",
         "owner": "frappe",
         "repo": "frappe",
-        "rev": "4515014c87ece6cb20ee91d2cfb121c5cbd1ff4a",
+        "rev": "a4c88cbf2b786b3fe084ea5ba5b0d547ee1d19a6",
         "type": "github"
       },
       "original": {
         "owner": "frappe",
-        "ref": "version-16",
+        "ref": "develop",
         "repo": "frappe",
         "type": "github"
       }
@@ -334,16 +334,16 @@
     "hrms": {
       "flake": false,
       "locked": {
-        "lastModified": 1792050116,
-        "narHash": "sha256-RpvpJEx5eX/Slf/OkBC11yiUP5/VQloGJdtG8GsUBQk=",
+        "lastModified": 1798059724,
+        "narHash": "sha256-HEazTc+7YFbELtYEgXWSIpXnNPdflna+8pmDLnL8ZYg=",
         "owner": "frappe",
         "repo": "hrms",
-        "rev": "2478afc7a8f4959d500f6d17522853f0d244e38f",
+        "rev": "454b953616d6a5e15693e1d3acc3dad192999eae",
         "type": "github"
       },
       "original": {
         "owner": "frappe",
-        "ref": "version-16",
+        "ref": "develop",
         "repo": "hrms",
         "type": "github"
       }
@@ -704,7 +704,7 @@
       },
       "original": {
         "owner": "Avunu",
-        "ref": "main",
+        "ref": "release",
         "repo": "frappe-standards-profile",
         "type": "github"
       }
