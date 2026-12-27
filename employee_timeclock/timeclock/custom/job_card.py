@@ -31,7 +31,7 @@ class TimeclockJobCard(BaseJobCard):
 					log.employee = ""
 		super().before_validate()
 
-	def get_overlap_for(self, args, open_job_cards=None, **kwargs):
+	def get_overlap_for(self, args, open_job_cards=None, include_running=False):
 		# The timeclock closes an employee's open timers before starting a new one, so its
 		# saves skip the overlap check; upstream can otherwise reject a stop and leave the
 		# timer open. Desk edits keep the check.
@@ -40,8 +40,14 @@ class TimeclockJobCard(BaseJobCard):
 		# Upstream calls get_open_job_cards unconditionally, which causes a false OverlapError
 		# when employee is an empty string. Only run the check when employee is set.
 		if args.get("employee"):
-			return super().get_overlap_for(args, open_job_cards, **kwargs)
+			return super().get_overlap_for(args, open_job_cards, include_running=include_running)
 		return []
+
+	def validate_employee_time_overlap(self, d):
+		# ERPNext 17 also refuses a row that crosses the employee's time on any other card. Skipped for
+		# the timeclock's own saves, for the reason above.
+		if not frappe.flags.in_timeclock:
+			super().validate_employee_time_overlap(d)
 
 	def validate_sequence_id(self):
 		# v16 throws whenever an earlier operation has zero completed qty, which blocks
@@ -62,11 +68,6 @@ class TimeclockJobCard(BaseJobCard):
 		]
 		if kwargs.get("end_time") and open_starts:
 			kwargs["end_time"] = max(cast(datetime, get_datetime(kwargs["end_time"])), *open_starts)
-		elif kwargs.get("end_time") and self.time_logs:
-			# the timeclock stops timers on clock-out without pausing the card, so there may be no
-			# open log for upstream to record the completed qty on, and it silently saves nothing
-			last_log = self.time_logs[-1]
-			last_log.completed_qty = flt(last_log.completed_qty) + flt(kwargs.get("qty"))
 		return super().complete_job_card(**kwargs)
 
 	def validate_on_hold(self):
