@@ -62,7 +62,7 @@ Open the **Workday Management** report. It shows every shift, its IN and OUT on 
 | --------------- | ---------------------- | ------------------------------------------------------------------------------ |
 | **From Date**   | The start of this week | The first Workday date shown.                                                  |
 | **To Date**     | Today                  | The last Workday date shown.                                                   |
-| **Group By**    | Employee               | **Employee** groups each employee's days; **Day** groups each day's employees. |
+| **Group By**    | Day                    | **Day** groups each day's employees; **Employee** groups each employee's days. |
 | **Employee**    |                        | Shows one employee.                                                            |
 | **Issues Only** | Off                    | Hides the days whose status is **OK**.                                         |
 

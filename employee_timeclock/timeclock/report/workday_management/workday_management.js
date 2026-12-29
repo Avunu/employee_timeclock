@@ -80,7 +80,7 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 			label: __("Group By"),
 			fieldtype: "Select",
 			options: "Employee\nDay",
-			default: "Employee",
+			default: "Day",
 			on_change: function () {
 				frappe.query_report?.refresh();
 			},
