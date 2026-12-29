@@ -3,7 +3,7 @@ title: Review and correct Workdays
 description: How punches pair into shifts and Workdays, and how HR reviews, edits, adds and rebuilds them in the Workday form, Bulk Add and the Workday Management report.
 nav_title: Workdays
 order: 5
-updated: 2026-10-26
+updated: 2026-12-29
 ---
 
 A Workday is one employee's shifts for one date: up to twelve in and out pairs and their **Total Hours**. The kiosks fill Workdays as employees punch, and HR reviews and corrects them before payroll. Workdays and Employee Checkins are kept in step both ways: a punch updates its Workday, and editing a Workday updates its punches.
@@ -52,7 +52,7 @@ It creates a new Workday for each employee, and each Workday writes its punches 
 
 ## The Workday Management report
 
-Open the **Workday Management** report. It shows every punch under the Workday of the shift it belongs to, flags each day's problems, and lets you correct punches in place.
+Open the **Workday Management** report. It shows every shift, its IN and OUT on one row, under the Workday it belongs to, flags each day's problems, and lets you correct punches in place.
 
 ![The Workday Management report for one day: each employee's punches and hours, with a forgotten clock-out flagged as a missing punch](screenshots/workday-management-light.webp)
 
@@ -70,7 +70,7 @@ The **Period** menu sets the dates to **This Week**, **Last Week** or **This Mon
 
 ### Reading the report
 
-The report is a tree. A group row (an employee, or a day) shows how many of its days have issues and their hours; under it, a row for each Workday shows its status and **Total Hours**; under that, a row for each punch: **IN1**, **OUT1**, **IN2** and so on. A punch row shows its **Time**, its shift's **Hours** on the OUT, its **Source** (the punch's **Location / Device ID**) and an **Override** column, **Manual** for a time entered at the clock-in form or **Workday Edit** for a moved punch, with the original time on hover. A night shift's OUT reads, for example, `6:00 AM (+1)`.
+The report is a tree. A group row (an employee, or a day) shows how many of its days have issues and their hours; under it, a row for each Workday shows its status and **Total Hours**; under that, a row for each shift: **Shift 1**, **Shift 2** and so on. A shift row shows its **In** and **Out** times, its **Hours** and its **Source** (the punches' **Location / Device ID**, in then out when they differ). The arrow beside a time opens its Employee Checkin. A punch the shift lacks reads **Missing**, and the shift has no hours. A night shift's OUT reads, for example, `6:00 AM (+1)`.
 
 Each day gets the first of these statuses that applies; hover over it to see them all.
 
@@ -86,10 +86,12 @@ Each day gets the first of these statuses that applies; hover over it to see the
 
 ### Correct a punch
 
-- **Change a time.** Double-click the punch's **Time** and pick a new one. An IN keeps its date. An OUT moves to the first such time after its IN, past midnight if need be. The punch keeps its original time in **Overridden Time**.
-- **Set a shift's hours.** Double-click the **Hours** of an OUT and type the hours. The OUT moves to that many hours after its IN, which can run past midnight, up to the maximum shift length. It cannot reach the employee's next punch.
-- **Add a punch.** Click **+ Add Punch** at the end of a day, or double-click its **Time** cell ("Double-click to add"), and pick a time: the punch is added on that day's date. Or click **Add Punch** in the toolbar and pick the **Employee**, **Date** and **Time**; a selected row fills the first two. The new punch is an OUT when the employee has an IN open at that time, and an IN otherwise. To add a night shift's missing OUT, use the toolbar's **Add Punch** with the next day's date.
-- **Delete punches.** Tick the punch rows and choose **Manage** → **Delete Punches**.
+- **Change a time.** Double-click the shift's **In** or **Out** and enter a new time. An IN keeps its date. An OUT moves to the first such time after its IN, past midnight if need be. The punch keeps its original time in **Overridden Time**.
+- **Set a shift's hours.** Double-click the **Hours** of a shift that has both punches and type the hours. The OUT moves to that many hours after its IN, which can run past midnight, up to the maximum shift length. It cannot reach the employee's next punch.
+- **Add a missing punch.** Double-click **Missing** and enter the time. An OUT is added at the first such time after the shift's IN, and an IN at the last such time before its OUT, across midnight if need be. The shift cannot be longer than the maximum shift length or run over another of the employee's punches.
+- **Add a shift.** Click **+ Add Punch** at the end of a day, or double-click its **In** cell ("Double-click to add"), and enter a time: an IN is added on that day's date. Then fill in the new shift's **Out**.
+- **Add a punch for any employee and date.** Click **Add Punch** in the toolbar and pick the **Employee**, **Date** and **Time**; a selected row fills the first two. The new punch is an OUT when the employee has an IN open at that time, and an IN otherwise.
+- **Delete a punch.** Double-click its time, press Delete or Backspace to clear it, then press Enter or click another cell. The punch is deleted without a confirmation. Press Esc instead to keep it; a time left half-typed is ignored.
 
 After each change the Workdays the punch can belong to are rebuilt from the punches.
 

@@ -3,7 +3,7 @@ title: Limitations and troubleshooting
 description: The known limits of Employee Timeclock, and the messages it shows, with their cause and the fix.
 nav_title: Troubleshooting
 order: 8
-updated: 2026-11-02
+updated: 2026-12-29
 ---
 
 ## Limitations
@@ -11,7 +11,7 @@ updated: 2026-11-02
 - **Twelve shifts a day.** A Workday holds at most twelve in and out pairs. Shifts past the twelfth are left off the Workday and its **Total Hours**.
 - **Shift length.** A shift cannot be longer than the maximum shift length in Timeclock Settings (at most 48 hours): an IN and an OUT further apart are two missed punches. When an employee forgets to clock out and clocks in again within that time, the first IN is the missed punch and the second pairs with the next OUT.
 - **Workdays from before night-shift pairing.** `bench migrate` rebuilds them (see [Rebuilding Workdays for night shifts](install.md#rebuilding-workdays-for-night-shifts)), except those older than the last two weeks (or the date set in `employee_timeclock_rebuild_workdays_from`), those in a payroll period that has a Salary Slip, and those that share a night shift with a Workday it cannot rebuild. Those keep the punches of one calendar date: the Workday Management report shows such a day as **Out of Sync**, and **Rebuild Workdays** moves a night shift's OUT onto the day it started.
-- **Adding a night shift's OUT.** In the Workday Management report, the OUT of a night shift is added with the toolbar's **Add Punch** on the next day's date; the **+ Add Punch** row under a day adds a punch on that day's date.
+- **Adding a night shift's OUT.** In the Workday Management report, double-click **Missing** in the shift's **Out** and enter the time: it is added on the next day's date when it is earlier than the IN. With the toolbar's **Add Punch**, pick the next day's date yourself.
 - **Saving a Workday rewrites its own date only.** If the edit re-pairs a punch on a neighbouring day (for example a new 10:00 PM IN that now closes with a lone 6:00 AM OUT the next morning), the neighbouring Workday is not rebuilt. The Workday Management report shows it as **Out of Sync**, and **Rebuild Workdays** fixes it.
 - **Punches right after a Workday save.** A punch recorded less than a minute after its Workday was created or saved is not copied into the Workday; this guard stops the two sync hooks from triggering each other. The Workday Management report shows the day as **Out of Sync**, and **Rebuild Workdays** fixes it.
 - **Bulk Add makes new Workdays.** It does not merge into an existing Workday, so a day that already has one gets a second, shown as **Duplicate Workday**.
@@ -114,15 +114,19 @@ From the Workday Management report's **Hours** column. Hours are set on an OUT p
 
 #### "This OUT punch has no IN to count the hours from"
 
-The OUT is a missed punch. Add the missing IN first, or change the OUT's **Time** instead.
+The OUT is a missed punch. Add the missing IN first (double-click **Missing**), or change the **Out** time instead.
 
 #### "10 hours would end the shift after the next punch at 4:00 PM"
 
 The new end would pass the employee's next punch. Set fewer hours, or correct the next punch first.
 
-#### "Please select at least one punch row using the checkboxes"
+#### "10:00 PM to 6:00 PM is longer than the maximum shift of 16 hours" or "8:00 AM to 2:00 PM would run over another punch at 1:00 PM"
 
-**Delete Punches** deletes only ticked punch rows. Tick them in the first column.
+From filling in a **Missing** punch in the Workday Management report. The two punches would not pair into one shift. Check AM and PM, or correct the other punch first.
+
+#### "This shift is not missing a punch. Refresh the report and try again."
+
+The missing punch was added after the report was loaded, for example at a kiosk. Refresh to see it.
 
 #### "Nothing to rebuild. Select rows, or no workdays in view are out of sync."
 
