@@ -532,7 +532,7 @@ def add_missing_punch(checkin: str, time: str) -> str:
 
 	new_time = datetime.datetime.combine(punched_at.date(), get_time(time))
 	log_type: Literal["IN", "OUT"]
-	if cast(Shift, shift).check_out is None:
+	if shift.check_out is None:
 		log_type = "OUT"
 		if new_time <= punched_at:
 			new_time += datetime.timedelta(days=1)
