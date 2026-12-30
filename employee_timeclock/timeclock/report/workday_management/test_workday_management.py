@@ -76,16 +76,16 @@ class TestWorkdayManagement(IntegrationTestCase):
 
 		rows = self._rows()
 
-		self.assertEqual(
-			[r["row_type"] for r in rows], ["group", "workday", "checkin", "checkin", "new_punch", "total"]
-		)
-		group, workday, check_in, check_out = rows[:4]
+		self.assertEqual([r["row_type"] for r in rows], ["group", "workday", "shift", "new_punch", "total"])
+		group, workday, shift = rows[:3]
 		self.assertEqual(group["label"], self.employee_name)
 		self.assertEqual(group["issue_count"], 1)
 		self.assertEqual(workday["status"], report.NO_WORKDAY)
 		self.assertEqual(workday["label"], "Monday, March 1")
-		self.assertEqual((check_in["label"], check_in["time"]), ("IN1", "8:00 AM"))
-		self.assertEqual((check_out["label"], check_out["hours"]), ("OUT1", 4.0))
+		self.assertEqual(
+			(shift["label"], shift["check_in"], shift["check_out"], shift["hours"]),
+			("Shift 1", "8:00 AM", "12:00 PM", 4.0),
+		)
 		self.assertEqual(rows[-1]["label"], "Total")
 
 	def test_a_synced_day_is_ok_and_hidden_by_issues_only(self) -> None:
@@ -268,11 +268,10 @@ class TestWorkdayManagement(IntegrationTestCase):
 
 		rows = self._rows(to_date="2021-03-02")
 
-		workday, check_in, check_out = (r for r in rows if r["row_type"] in ("workday", "checkin"))
+		workday, shift = (r for r in rows if r["row_type"] in ("workday", "shift"))
 		self.assertEqual((workday["date"], workday["status"], workday["hours"]), (DATE, report.OK, 8.0))
-		self.assertEqual((check_in["label"], check_in["time"]), ("IN1", "10:00 PM"))
 		self.assertEqual(
-			(check_out["label"], check_out["time"], check_out["hours"]), ("OUT1", "6:00 AM (+1)", 8.0)
+			(shift["check_in"], shift["check_out"], shift["hours"]), ("10:00 PM", "6:00 AM (+1)", 8.0)
 		)
 		# the next day has no shift of its own
 		self.assertFalse([r for r in rows if r["row_type"] == "workday" and r["date"] == "2021-03-02"])
@@ -307,3 +306,139 @@ class TestWorkdayManagement(IntegrationTestCase):
 		finally:
 			frappe.set_user("Administrator")
 		self.assertEqual(self._checkins()[1]["time"], datetime.datetime(2021, 3, 1, 12))
+
+	def _shift_rows(self, **filters: Any) -> list[dict[str, Any]]:
+		return [r for r in self._rows(**filters) if r["row_type"] == "shift"]
+
+	def _punch_on(self, date: str, time: str, log_type: str) -> str:
+		name = self._punch(time, log_type)
+		frappe.db.set_value("Employee Checkin", name, "time", f"{date} {time}")
+		return name
+
+	def test_each_shift_is_one_row(self) -> None:
+		names = [
+			self._punch("08:00:00", "IN"),
+			self._punch("12:00:00", "OUT"),
+			self._punch("13:00:00", "IN"),
+			self._punch("17:30:00", "OUT"),
+		]
+
+		first, second = self._shift_rows()
+
+		self.assertEqual([first["check_in_name"], first["check_out_name"]], names[:2])
+		self.assertEqual([second["check_in_name"], second["check_out_name"]], names[2:])
+		self.assertEqual((second["label"], second["hours"]), ("Shift 2", 4.5))
+		self.assertEqual((second["check_in_value"], second["check_out_value"]), ("13:00", "17:30"))
+
+	def test_a_missed_punch_leaves_its_half_blank(self) -> None:
+		self._punch("08:00:00", "OUT")
+		self._punch("09:00:00", "IN")
+
+		lone_out, lone_in = self._shift_rows()
+
+		self.assertEqual(
+			(lone_out["check_in"], lone_out["check_in_name"], lone_out["check_out"], lone_out["hours"]),
+			("", "", "8:00 AM", None),
+		)
+		self.assertEqual(
+			(lone_in["check_in"], lone_in["check_out"], lone_in["check_out_name"], lone_in["hours"]),
+			("9:00 AM", "", "", None),
+		)
+
+	def test_source_names_each_device_once(self) -> None:
+		check_in = self._punch("08:00:00", "IN")
+		check_out = self._punch("12:00:00", "OUT")
+		frappe.db.set_value("Employee Checkin", check_in, "device_id", "Scanner")
+		self.assertEqual(self._shift_rows()[0]["device_id"], "Scanner")
+
+		frappe.db.set_value("Employee Checkin", check_out, "device_id", "Scanner")
+		self.assertEqual(self._shift_rows()[0]["device_id"], "Scanner")
+
+		frappe.db.set_value("Employee Checkin", check_out, "device_id", "Form")
+		self.assertEqual(self._shift_rows()[0]["device_id"], "Scanner / Form")
+
+	def test_deleting_one_half_keeps_the_other(self) -> None:
+		check_in = self._punch("08:00:00", "IN")
+		out = self._punch("12:00:00", "OUT")
+
+		report.delete_checkins([out])
+
+		(shift,) = self._shift_rows()
+		self.assertEqual((shift["check_in_name"], shift["check_out"]), (check_in, ""))
+		workday = next(r for r in self._rows() if r["row_type"] == "workday")
+		self.assertEqual(workday["status"], report.MISSING_PUNCH)
+
+	def test_add_checkin_uses_the_log_type_it_is_given(self) -> None:
+		self._punch("08:00:00", "IN")
+
+		report.add_checkin(self.employee, DATE, "13:00", log_type="IN")
+
+		self.assertEqual([c["log_type"] for c in self._checkins()], ["IN", "IN"])
+		with self.assertRaises(frappe.FrappeTypeError):
+			report.add_checkin(self.employee, DATE, "14:00", log_type=cast(Any, "LUNCH"))
+
+	def test_add_missing_punch_adds_the_out(self) -> None:
+		check_in = self._punch("08:00:00", "IN")
+		self._punch("13:00:00", "IN")
+
+		report.add_missing_punch(check_in, "12:00")
+
+		checkins = self._checkins()
+		self.assertEqual([c["log_type"] for c in checkins], ["IN", "OUT", "IN"])
+		self.assertEqual(checkins[1]["time"], datetime.datetime(2021, 3, 1, 12))
+		self.assertEqual(self._shift_rows()[0]["hours"], 4.0)
+
+	def test_add_missing_punch_adds_a_night_shifts_out_after_midnight(self) -> None:
+		check_in = self._punch("22:00:00", "IN")
+
+		report.add_missing_punch(check_in, "06:00")
+
+		self.assertEqual(self._checkins()[1]["time"], datetime.datetime(2021, 3, 2, 6))
+		self.assertEqual(self._shift_rows()[0]["check_out"], "6:00 AM (+1)")
+		self.assertEqual(self._workday()["total_hours"], 8.0)
+
+	def test_add_missing_punch_adds_the_in(self) -> None:
+		out = self._punch("12:00:00", "OUT")
+
+		report.add_missing_punch(out, "08:00")
+
+		checkin = self._checkins()[0]
+		self.assertEqual((checkin["time"], checkin["log_type"]), (datetime.datetime(2021, 3, 1, 8), "IN"))
+		self.assertEqual(self._workday()["total_hours"], 4.0)
+
+	def test_add_missing_punch_adds_an_in_the_day_before(self) -> None:
+		"""An older IN, too long ago for the OUT, is still open at the new IN: it must not become an OUT."""
+		self._punch("08:00:00", "IN")
+		out = self._punch_on("2021-03-02", "06:00:00", "OUT")
+
+		report.add_missing_punch(out, "22:00")
+
+		checkins = self._checkins()
+		self.assertEqual([c["log_type"] for c in checkins], ["IN", "IN", "OUT"])
+		self.assertEqual(checkins[1]["time"], datetime.datetime(2021, 3, 1, 22))
+		self.assertEqual([r["hours"] for r in self._shift_rows()], [None, 8.0])
+
+	def test_add_missing_punch_refuses_a_punch_that_would_not_pair(self) -> None:
+		check_in = self._punch("08:00:00", "IN")
+		with self.assertRaisesRegex(frappe.ValidationError, "longer than the maximum shift"):
+			report.add_missing_punch(check_in, "07:00")
+
+		late_in = self._punch("13:00:00", "IN")
+		with self.assertRaisesRegex(frappe.ValidationError, "over another punch at 1:00 PM"):
+			report.add_missing_punch(check_in, "14:00")
+
+		report.add_missing_punch(late_in, "17:00")
+		with self.assertRaisesRegex(frappe.ValidationError, "not missing a punch"):
+			report.add_missing_punch(late_in, "18:00")
+		self.assertEqual(len(self._checkins()), 3)
+
+	def test_add_missing_punch_requires_write_access_to_workdays(self) -> None:
+		check_in = self._punch("08:00:00", "IN")
+
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				report.add_missing_punch(check_in, "12:00")
+		finally:
+			frappe.set_user("Administrator")
+		self.assertEqual(len(self._checkins()), 1)

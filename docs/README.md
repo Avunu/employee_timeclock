@@ -71,7 +71,7 @@ On the Workday form, each row is one shift: its IN is on the Workday's date, and
 its IN is the next morning's. A row longer than the maximum shift length is refused. In the
 Workday Management report a night shift's OUT reads, for example, _6:00 AM (+1)_; editing its time
 keeps it after its IN, and setting its hours can run past midnight. To add a night shift's missing
-OUT, use _Add Punch_ with the next day's date.
+OUT, double-click _Missing_ in the shift's _Out_ and enter the time.
 
 Workdays built before this pairing keep a night shift split over two calendar dates until they are
 rebuilt: the Workday Management report shows those days as _Out of Sync_, and _Rebuild Workdays_
