@@ -529,6 +529,7 @@ def add_missing_punch(checkin: str, time: str) -> str:
 	shift = get_shift_of(checkin, doc.employee, punched_at)
 	if shift is None or not shift.missed:
 		frappe.throw(_("This shift is not missing a punch. Refresh the report and try again."))
+	shift = cast(Shift, shift)
 
 	new_time = datetime.datetime.combine(punched_at.date(), get_time(time))
 	log_type: Literal["IN", "OUT"]
