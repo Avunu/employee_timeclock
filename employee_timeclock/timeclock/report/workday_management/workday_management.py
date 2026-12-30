@@ -3,7 +3,7 @@
 
 import datetime
 from itertools import groupby
-from typing import Any, TypedDict, cast
+from typing import Any, Literal, TypedDict, cast
 
 import frappe
 from frappe import _
@@ -57,8 +57,8 @@ class Day(TypedDict):
 	shifts: list[Shift]
 
 
-# the Employee Checkin fields the punch rows show
-PUNCH_ROW_FIELDS = ("employee_name", "device_id", "manual_override", "workday_override", "overridden_time")
+# the Employee Checkin fields the shift rows show
+PUNCH_ROW_FIELDS = ("employee_name", "device_id")
 
 
 def _datetime(value: Any) -> datetime.datetime:
@@ -86,10 +86,17 @@ def get_columns(group_by: str = "Employee") -> list[dict]:
 			"width": 140,
 		},
 		{
-			"fieldname": "time",
-			"label": _("Time"),
+			"fieldname": "check_in",
+			"label": _("In"),
 			"fieldtype": "Data",
-			"width": 100,
+			"width": 130,
+			"editable": True,
+		},
+		{
+			"fieldname": "check_out",
+			"label": _("Out"),
+			"fieldtype": "Data",
+			"width": 130,
 			"editable": True,
 		},
 		{
@@ -103,13 +110,7 @@ def get_columns(group_by: str = "Employee") -> list[dict]:
 			"fieldname": "device_id",
 			"label": _("Source"),
 			"fieldtype": "Data",
-			"width": 150,
-		},
-		{
-			"fieldname": "override",
-			"label": _("Override"),
-			"fieldtype": "Data",
-			"width": 110,
+			"width": 200,
 		},
 		{
 			"fieldname": "workday",
@@ -117,13 +118,6 @@ def get_columns(group_by: str = "Employee") -> list[dict]:
 			"fieldtype": "Link",
 			"options": "Workday",
 			"width": 220,
-		},
-		{
-			"fieldname": "checkin",
-			"label": _("Employee Checkin"),
-			"fieldtype": "Link",
-			"options": "Employee Checkin",
-			"width": 170,
 		},
 	]
 	# Datatable column sorting sorts the tree's rows flat, mixing days and punches across
@@ -238,36 +232,36 @@ def _format_time(time: datetime.datetime) -> str:
 	return format_time(time)
 
 
-def _punch_row(checkin: frappe._dict, kind: str, slot: int, shift: Shift, date: datetime.date) -> dict:
-	"""The row for one punch: its Workday slot (IN1, OUT1, IN2, ...), its time and its shift's hours."""
-	time = _datetime(checkin.time)
-	if checkin.workday_override:
-		override = _("Workday Edit")
-	elif checkin.manual_override:
-		override = _("Manual")
-	else:
-		override = ""
+def _punch_cells(field: str, punch: frappe._dict | None, date: datetime.date) -> dict[str, str]:
+	"""One half of a shift row: the time it shows, the time its editor opens with, and its checkin."""
+	if punch is None:
+		return {field: "", f"{field}_value": "", f"{field}_name": ""}
+	time = _datetime(punch.time)
 	return {
-		"row_type": "checkin",
-		"row_key": f"checkin:{checkin.name}",
-		"indent": 2,
-		"label": f"{kind}{slot}",
 		# a night shift's OUT shows that it is the next day's
-		"time": _format_time(time) + (" (+1)" if time.date() > date else ""),
-		"time_value": time.strftime("%H:%M"),
-		# each OUT carries the hours since its IN; a missed punch has none
-		"hours": None if kind == "IN" or shift.missed else shift.hours,
-		"device_id": checkin.device_id or "",
-		"override": override,
-		"overridden_time": _format_time(_datetime(checkin.overridden_time))
-		if checkin.overridden_time
-		else "",
-		"checkin": checkin.name,
+		field: _format_time(time) + (" (+1)" if time.date() > date else ""),
+		f"{field}_value": time.strftime("%H:%M"),
+		f"{field}_name": cast(str, punch.name),
+	}
+
+
+def _shift_row(shift: Shift, slot: int, date: datetime.date) -> dict:
+	"""The row for one shift: its IN, the OUT that closes it and its hours. A missed punch is blank."""
+	sources = dict.fromkeys(punch.device_id for punch in shift.punches if punch.device_id)
+	return {
+		"row_type": "shift",
+		"row_key": f"shift:{shift.punches[0].name}",
+		"indent": 2,
+		"label": _("Shift {0}").format(slot),
+		**_punch_cells("check_in", shift.check_in, date),
+		**_punch_cells("check_out", shift.check_out, date),
+		"hours": None if shift.missed else shift.hours,
+		"device_id": " / ".join(sources),
 	}
 
 
 def _day_rows(day: Day, group_by: str) -> list[dict]:
-	"""Workday rows (indent 1) for a day, with its checkin rows (indent 2) under the first Workday."""
+	"""Workday rows (indent 1) for a day, with its shift rows (indent 2) under the first Workday."""
 	shifts = sorted(day["shifts"], key=lambda shift: shift.start)
 	punch_hours = sum(shift.hours for shift in shifts)
 
@@ -302,17 +296,9 @@ def _day_rows(day: Day, group_by: str) -> list[dict]:
 			continue
 
 		for slot, shift in enumerate(shifts, start=1):
-			for kind, checkin in (("IN", shift.check_in), ("OUT", shift.check_out)):
-				if checkin is not None:
-					rows.append(
-						{
-							**common,
-							**_punch_row(checkin, kind, slot, shift, day["date"]),
-							"workday": workday_name,
-						}
-					)
+			rows.append({**common, **_shift_row(shift, slot, day["date"]), "workday": workday_name})
 
-		# Blank punch row closing the day; a time entered in it adds a punch for this employee and date
+		# Blank row closing the day; a time entered in it adds an IN for this employee and date
 		rows.append(
 			{
 				**common,
@@ -320,6 +306,8 @@ def _day_rows(day: Day, group_by: str) -> list[dict]:
 				"row_key": f"new_punch:{day['employee']}:{date}",
 				"indent": 2,
 				"label": _("Add Punch"),
+				"check_in": "",
+				"check_out": "",
 				"workday": workday_name,
 			}
 		)
@@ -331,7 +319,7 @@ def get_data(filters: WorkdayManagementFilters) -> list[dict]:
 	group_by = filters.get("group_by") or "Employee"
 	issues_only = cint(filters.get("issues_only"))
 
-	# Newest day first; punches within a day stay in time order so IN1/OUT1/... read top-down
+	# Newest day first; shifts within a day stay in the order they start
 	days = _get_days(filters)
 	if group_by == "Day":
 		days.sort(key=lambda d: (-d["date"].toordinal(), d["employee_name"].lower()))
@@ -400,6 +388,34 @@ def execute(filters: WorkdayManagementFilters | None = None):
 def sync_workday(employee: str, date: datetime.date | str) -> Workday:
 	"""Rebuild an employee's Workday for a date from the shifts that belong to it, creating it if missing."""
 	return cast(Workday, shift_rules.sync_workday(employee, date, create=True))
+
+
+def _next_punch_time(employee: str, after: datetime.datetime, exclude: str) -> datetime.datetime | None:
+	"""The time of the employee's first punch after a time, leaving out the Employee Checkin `exclude`."""
+	times = (
+		frappe.qb.from_(Checkins)
+		.select(Checkins.time)
+		.where(Checkins.employee == employee)
+		.where(Checkins.time > after)
+		.where(Checkins.name != exclude)
+		.orderby(Checkins.time)
+		.limit(1)
+		.run(pluck="time")
+	)
+	return _datetime(times[0]) if times else None
+
+
+def _insert_checkin(employee: str, time: datetime.datetime, log_type: Literal["IN", "OUT"]) -> str:
+	"""Create an Employee Checkin, then resync the Workdays around it."""
+	doc = cast(EmployeeCheckin, frappe.new_doc("Employee Checkin"))
+	doc.employee = employee
+	doc.time = time
+	doc.log_type = log_type
+	doc.device_id = DEVICE_ID
+	doc.insert()
+
+	shift_rules.resync_around(employee, [time])
+	return _("{0} added").format(doc.name)
 
 
 def _move_checkin(doc: EmployeeCheckin, new_time: datetime.datetime) -> str:
@@ -475,45 +491,73 @@ def set_punch_hours(checkin: str, hours: float) -> str:
 
 	new_time = check_in_time + datetime.timedelta(seconds=round(hours * 3600))
 	# the punch has to stay in its shift: before the employee's next punch
-	next_punch = (
-		frappe.qb.from_(Checkins)
-		.select(Checkins.time)
-		.where(Checkins.employee == doc.employee)
-		.where(Checkins.time > check_in_time)
-		.where(Checkins.name != doc.name)
-		.orderby(Checkins.time)
-		.limit(1)
-		.run(pluck="time")
-	)
-	if next_punch:
-		next_time = _datetime(next_punch[0])
-		if new_time >= next_time:
-			frappe.throw(
-				_("{0} hours would end the shift after the next punch at {1}").format(
-					f"{hours:g}", _format_time(next_time)
-				)
+	next_time = _next_punch_time(doc.employee, check_in_time, exclude=cast(str, doc.name))
+	if next_time and new_time >= next_time:
+		frappe.throw(
+			_("{0} hours would end the shift after the next punch at {1}").format(
+				f"{hours:g}", _format_time(next_time)
 			)
+		)
 	return _move_checkin(doc, new_time)
 
 
 @frappe.whitelist()
-def add_checkin(employee: str, date: str, time: str) -> str:
+def add_checkin(employee: str, date: str, time: str, log_type: Literal["IN", "OUT"] | None = None) -> str:
 	"""Create an Employee Checkin for an employee at a date and time, then resync the Workdays around it.
 
-	It is OUT when the employee has an IN open at that time, from the last maximum shift length, and
-	IN otherwise. A night shift's OUT is added on the next day's date.
+	Without a log type it is OUT when the employee has an IN open at that time, from the last maximum
+	shift length, and IN otherwise. A night shift's OUT is added on the next day's date.
 	"""
 	frappe.has_permission("Workday", "write", throw=True)
 
-	doc = cast(EmployeeCheckin, frappe.new_doc("Employee Checkin"))
-	doc.employee = employee
-	doc.time = datetime.datetime.combine(_date(date), get_time(time))
-	doc.log_type = shift_rules.next_log_type(employee, doc.time)
-	doc.device_id = DEVICE_ID
-	doc.insert()
+	punched_at = datetime.datetime.combine(_date(date), get_time(time))
+	return _insert_checkin(employee, punched_at, log_type or shift_rules.next_log_type(employee, punched_at))
 
-	shift_rules.resync_around(employee, [doc.time])
-	return _("{0} added").format(doc.name)
+
+@frappe.whitelist()
+def add_missing_punch(checkin: str, time: str) -> str:
+	"""Add the missing half of the shift that `checkin` is in, then resync the Workdays around it.
+
+	A missing OUT is put at the first such time after the IN, and a missing IN at the last such time
+	before the OUT, so either can be across midnight. The two have to pair: no further apart than the
+	maximum shift length, with none of the employee's other punches between them.
+	"""
+	frappe.has_permission("Workday", "write", throw=True)
+
+	doc = cast(EmployeeCheckin, frappe.get_doc("Employee Checkin", checkin))
+	punched_at = _datetime(doc.time)
+	shift = get_shift_of(checkin, doc.employee, punched_at)
+	if shift is None or not shift.missed:
+		frappe.throw(_("This shift is not missing a punch. Refresh the report and try again."))
+	shift = cast(Shift, shift)
+
+	new_time = datetime.datetime.combine(punched_at.date(), get_time(time))
+	log_type: Literal["IN", "OUT"]
+	if shift.check_out is None:
+		log_type = "OUT"
+		if new_time <= punched_at:
+			new_time += datetime.timedelta(days=1)
+	else:
+		log_type = "IN"
+		if new_time >= punched_at:
+			new_time -= datetime.timedelta(days=1)
+	start, end = sorted((punched_at, new_time))
+
+	max_hours = get_max_shift_hours()
+	if end - start > datetime.timedelta(hours=max_hours):
+		frappe.throw(
+			_("{0} to {1} is longer than the maximum shift of {2} hours").format(
+				_format_time(start), _format_time(end), f"{max_hours:g}"
+			)
+		)
+	between = _next_punch_time(doc.employee, start, exclude=checkin)
+	if between and between <= end:
+		frappe.throw(
+			_("{0} to {1} would run over another punch at {2}").format(
+				_format_time(start), _format_time(end), _format_time(between)
+			)
+		)
+	return _insert_checkin(doc.employee, new_time, log_type)
 
 
 @frappe.whitelist()

@@ -5,10 +5,11 @@ const WM_METHOD = "employee_timeclock.timeclock.report.workday_management.workda
 
 /**
  * A row of the report (workday_management.py `get_data`/`_day_rows`): a group (employee or day), a
- * Workday under it, the day's punches (Employee Checkins) under that, a blank row to add a punch,
- * and the closing total.
+ * Workday under it, the day's shifts (an IN and its OUT) under that, a blank row to add a punch, and
+ * the closing total. `check_in`/`check_out` hold the time shown, `_value` the same as HH:MM, and
+ * `_name` the Employee Checkin; all three are blank for a missing punch.
  * @typedef {object} WMRow
- * @property {"group" | "workday" | "checkin" | "new_punch" | "total"} row_type
+ * @property {"group" | "workday" | "shift" | "new_punch" | "total"} row_type
  * @property {string} [row_key]
  * @property {number} [indent]
  * @property {string} [label]
@@ -19,13 +20,18 @@ const WM_METHOD = "employee_timeclock.timeclock.report.workday_management.workda
  * @property {string} [issues]
  * @property {number} [issue_count]
  * @property {string} [workday]
- * @property {string} [checkin]
- * @property {string} [time_value]
+ * @property {string} [check_in]
+ * @property {string} [check_in_value]
+ * @property {string} [check_in_name]
+ * @property {string} [check_out]
+ * @property {string} [check_out_value]
+ * @property {string} [check_out_name]
  * @property {number | null} [hours]
- * @property {string} [overridden_time]
  */
 
 /** @typedef {{ employee: string; date: string }} WMDay */
+
+/** @typedef {"check_in" | "check_out"} WMPunchField */
 
 /** @type {Record<string, string>} */
 const WM_STATUS_COLORS = {
@@ -41,7 +47,7 @@ const WM_STATUS_COLORS = {
 // Statuses a rebuild fixes, used when Rebuild Workdays runs with nothing selected
 const WM_REBUILD_STATUSES = ["No Workday", "Out of Sync", "Log Type Mismatch"];
 
-// Row backgrounds by tree level: groups darkest, workdays tinted, punches plain.
+// Row backgrounds by tree level: groups darkest, workdays tinted, shifts plain.
 // Theme surface variables, so the shades flip in dark mode.
 /** @type {Record<string, string>} */
 const WM_ROW_BACKGROUNDS = {
@@ -74,7 +80,7 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 			label: __("Group By"),
 			fieldtype: "Select",
 			options: "Employee\nDay",
-			default: "Employee",
+			default: "Day",
 			on_change: function () {
 				frappe.query_report?.refresh();
 			},
@@ -111,7 +117,7 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 			return "";
 		}
 
-		// ── Label column: employee/day for groups, workday link, or punch slot ──
+		// ── Label column: employee/day for groups, workday link, or shift number ──
 		if (field === "label") {
 			const label = frappe.utils.escape_html(value || "");
 			if (row_type === "group") {
@@ -134,7 +140,7 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 
 		// -- New punch row: prompt for a time, nothing else --
 		if (row_type === "new_punch") {
-			if (field === "time") return `<span class="text-muted">${__("Double-click to add")}</span>`;
+			if (field === "check_in") return `<span class="text-muted">${__("Double-click to add")}</span>`;
 			return "";
 		}
 
@@ -152,14 +158,20 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 			return "";
 		}
 
-		// ── Override: show the original punch time on hover ──
-		if (field === "override") {
-			if (!value) return "";
-			const title = data.overridden_time ? __("Originally {0}", [data.overridden_time]) : "";
-			return `<span class="indicator-pill orange" title="${frappe.utils.escape_html(title)}">${frappe.utils.escape_html(value)}</span>`;
+		// ── In/Out: the time and a link to its Employee Checkin, or a prompt for a missing punch ──
+		if (field === "check_in" || field === "check_out") {
+			if (row_type !== "shift") return "";
+			const name = data[`${field}_name`];
+			if (!value && !name) {
+				return `<span class="text-danger" title="${__("Double-click to add")}">${__("Missing")}</span>`;
+			}
+			const time = frappe.utils.escape_html(String(value || ""));
+			if (!name) return time;
+			const link_label = __("Open Employee Checkin");
+			return `${time} <a class="text-muted" href="/app/employee-checkin/${encodeURIComponent(name)}" target="_blank" title="${link_label}" aria-label="${link_label}">↗</a>`;
 		}
 
-		// ── Workday link only on workday rows; checkin rows sit right beneath it ──
+		// ── Workday link only on workday rows; shift rows sit right beneath it ──
 		if (field === "workday" && row_type !== "workday") return "";
 
 		return default_formatter(value, row, column, raw_data);
@@ -183,80 +195,32 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 			 * @param {unknown} raw_data
 			 */
 			getEditor: function (colIndex, rowIndex, value, parent, column, row, raw_data) {
-				// Punches (Employee Checkin rows) are editable, (time, and hours on an OUT), plus the time on a
-				// day's new punch row
+				// In and Out of a shift, its hours once it has both, and the In of a day's new punch row
 				if (!raw_data) return false;
 				const data = /** @type {WMRow} */ (/** @type {unknown} */ (raw_data));
 				const field = column.fieldname || column.id;
-				const is_new = data.row_type === "new_punch" && field === "time";
-				if (data.row_type !== "checkin" && !is_new) return false;
 
-				// ── time: native time input, kept on the punch's date ──
-				if (field === "time") {
-					const $input = document.createElement("input");
-					$input.type = "time";
-					$input.className = "dt-input";
-					$input.style.width = "100%";
-					parent.appendChild($input);
-
-					return {
-						initValue() {
-							$input.value = data.time_value || "";
-							$input.focus();
-						},
-						getValue() {
-							return $input.value;
-						},
-						/** @param {string} newValue */
-						setValue(newValue) {
-							if (!newValue) return;
-							if (is_new) add_punch(data, newValue);
-							else if (newValue !== data.time_value) save_checkin(data, newValue);
-						},
-					};
+				if (field === "check_in" || field === "check_out") {
+					const is_new = data.row_type === "new_punch" && field === "check_in";
+					if (data.row_type !== "shift" && !is_new) return false;
+					return time_editor(data, field, value, parent);
 				}
-
-				if (field === "hours" && data.hours != null) {
-					const current = data.hours;
-					const $input = document.createElement("input");
-					$input.type = "number";
-					$input.step = "0.01";
-					$input.min = "0";
-					$input.className = "dt-input";
-					$input.style.width = "100%";
-					parent.appendChild($input);
-
-					return {
-						initValue() {
-							$input.value = String(Math.round(current * 100) / 100);
-							$input.focus();
-						},
-						getValue() {
-							return $input.value;
-						},
-						/** @param {string} newValue */
-						setValue(newValue) {
-							const hours = parseFloat(newValue);
-							// the editor shows two decimals, so leaving it as shown is not a change
-							if (!(hours > 0) || Math.abs(hours - current) < 0.005) return;
-							save_hours(data, hours);
-						},
-					};
+				if (field === "hours" && data.row_type === "shift" && data.hours != null) {
+					return hours_editor(data, data.hours, value, parent);
 				}
-
 				return false;
 			},
 		});
 	},
 
 	onload: function (report) {
-		// "+ Add Punch" opens the time editor on its own row
+		// "+ Add Punch" opens the In editor on its own row
 		report.$report.on("click", ".wm-add-punch", (e) => {
 			e.preventDefault();
 			const datatable = report.datatable;
 			if (!datatable) return;
 			const rowIndex = $(e.currentTarget).closest(".dt-cell").data("row-index");
-			const time_column = datatable.datamanager.getColumns().find((col) => col.id === "time");
+			const time_column = datatable.datamanager.getColumns().find((col) => col.id === "check_in");
 			if (time_column?.colIndex === undefined) return;
 			const $cell = /** @type {HTMLElement | undefined} */ (
 				datatable.cellmanager.getCell$(time_column.colIndex, rowIndex)
@@ -268,7 +232,6 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 			icon: "add",
 		});
 
-		report.page.add_inner_button(__("Delete Punches"), () => delete_selected_punches(report), __("Manage"));
 		report.page.add_inner_button(
 			__("Rebuild Workdays"),
 			() => rebuild_selected_workdays(report),
@@ -322,6 +285,91 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 		shade_rows(datatable);
 	},
 };
+
+// ---------------------------------------------------------------------------
+// Cell editors
+// ---------------------------------------------------------------------------
+
+// An editor's getValue returns the cell's own content when nothing changed: the datatable then skips
+// setValue and leaves the cell as it was.
+
+/**
+ * @param {HTMLElement} parent
+ * @param {string} type
+ */
+function make_input(parent, type) {
+	const $input = document.createElement("input");
+	$input.type = type;
+	$input.className = "dt-input";
+	$input.style.width = "100%";
+	parent.appendChild($input);
+	return $input;
+}
+
+/**
+ * A punch's time: change it to move the punch, clear it to delete the punch, or fill a missing one.
+ * @param {WMRow} data
+ * @param {WMPunchField} field
+ * @param {unknown} content
+ * @param {HTMLElement} parent
+ */
+function time_editor(data, field, content, parent) {
+	const current = data[`${field}_value`] || "";
+	const $input = make_input(parent, "time");
+	// the browser clears one part (hour, minute, AM/PM) at a time; clear them all, to delete the punch
+	$input.addEventListener("keydown", (e) => {
+		if (e.key !== "Delete" && e.key !== "Backspace") return;
+		e.preventDefault();
+		$input.value = "";
+	});
+	// a half-typed time reads as "" too, but as bad input: ignore it rather than delete the punch
+	const is_unchanged = () => $input.validity.badInput || $input.value === current;
+
+	return {
+		initValue() {
+			$input.value = current;
+			$input.focus();
+		},
+		getValue() {
+			return is_unchanged() ? (content ?? "") : $input.value;
+		},
+		setValue() {
+			if (!is_unchanged()) save_punch(data, field, $input.value);
+		},
+	};
+}
+
+/**
+ * A shift's hours: changing them moves its OUT.
+ * @param {WMRow} data
+ * @param {number} current
+ * @param {unknown} content
+ * @param {HTMLElement} parent
+ */
+function hours_editor(data, current, content, parent) {
+	const $input = make_input(parent, "number");
+	$input.step = "0.01";
+	$input.min = "0";
+	// the editor shows two decimals, so leaving it as shown is not a change
+	const is_unchanged = () => {
+		const hours = parseFloat($input.value);
+		return !(hours > 0) || Math.abs(hours - current) < 0.005;
+	};
+
+	return {
+		initValue() {
+			$input.value = String(Math.round(current * 100) / 100);
+			$input.focus();
+		},
+		getValue() {
+			return is_unchanged() ? (content ?? "") : $input.value;
+		},
+		setValue() {
+			if (is_unchanged()) return;
+			save_edit("set_punch_hours", { checkin: data.check_out_name, hours: parseFloat($input.value) });
+		},
+	};
+}
 
 // ---------------------------------------------------------------------------
 // Row Shading
@@ -417,13 +465,14 @@ function get_checked_data(report) {
 }
 
 /**
- * @param {WMRow} data
- * @param {string} time
+ * Send a cell edit to the server, then show the report as it now stands.
+ * @param {string} method
+ * @param {Record<string, unknown>} args
  */
-function save_checkin(data, time) {
+function save_edit(method, args) {
 	frappe.call({
-		method: `${WM_METHOD}.update_checkin`,
-		args: { checkin: data.checkin, time: time },
+		method: `${WM_METHOD}.${method}`,
+		args: args,
 		callback: (r) => {
 			if (r.message) frappe.show_alert({ message: /** @type {string} */ (r.message), indicator: "green" }, 3);
 		},
@@ -434,40 +483,28 @@ function save_checkin(data, time) {
 
 /**
  * @param {WMRow} data
- * @param {number} hours
+ * @param {WMPunchField} field
+ * @param {string} time HH:MM, or "" to delete the punch
  */
-function save_hours(data, hours) {
-	frappe.call({
-		method: `${WM_METHOD}.set_punch_hours`,
-		args: { checkin: data.checkin, hours: hours },
-		callback: (r) => {
-			if (r.message) frappe.show_alert({ message: /** @type {string} */ (r.message), indicator: "green" }, 3);
-		},
-		// Refresh on failure too, so the cell drops the rejected value
-		always: () => refresh_report(),
-	});
-}
-
-/**
- * @param {WMRow} data
- * @param {string} time
- */
-function add_punch(data, time) {
-	// log_type is left to the server, which picks it from where the time lands in the day
-	frappe.call({
-		method: `${WM_METHOD}.add_checkin`,
-		args: { employee: data.employee, date: data.date, time: time },
-		callback: (r) => {
-			if (r.message) frappe.show_alert({ message: /** @type {string} */ (r.message), indicator: "green" }, 3);
-		},
-		// Refresh on failure too, so the row drops the rejected value
-		always: () => refresh_report(),
-	});
+function save_punch(data, field, time) {
+	if (data.row_type === "new_punch") {
+		save_edit("add_checkin", { employee: data.employee, date: data.date, time: time, log_type: "IN" });
+		return;
+	}
+	const name = data[`${field}_name`];
+	if (!name) {
+		// the shift's other punch says which shift to complete
+		save_edit("add_missing_punch", { checkin: data.check_in_name || data.check_out_name, time: time });
+	} else if (time) {
+		save_edit("update_checkin", { checkin: name, time: time });
+	} else {
+		save_edit("delete_checkins", { checkins: [name] });
+	}
 }
 
 /** @param {frappe.views.QueryReport} report */
 function open_add_punch_dialog(report) {
-	// Prefill from the first selected row, suggesting the log type the day needs next
+	// Prefill from the first selected row; the server picks IN or OUT from where the time lands
 	const selected = get_checked_data(report)[0];
 
 	const dialog = new frappe.ui.Dialog({
@@ -515,31 +552,6 @@ function open_add_punch_dialog(report) {
 }
 
 /** @param {frappe.views.QueryReport} report */
-function delete_selected_punches(report) {
-	const checkins = get_checked_data(report)
-		.filter((row) => row.row_type === "checkin")
-		.map((row) => row.checkin);
-
-	if (checkins.length === 0) {
-		frappe.msgprint(__("Please select at least one punch row using the checkboxes"));
-		return;
-	}
-
-	frappe.confirm(__("Delete {0} punch(es)? Their workdays will be recalculated.", [checkins.length]), () => {
-		frappe.call({
-			method: `${WM_METHOD}.delete_checkins`,
-			args: { checkins: checkins },
-			freeze: true,
-			freeze_message: __("Deleting punches..."),
-			callback: (r) => {
-				frappe.show_alert({ message: /** @type {string} */ (r.message), indicator: "green" }, 5);
-				refresh_report();
-			},
-		});
-	});
-}
-
-/** @param {frappe.views.QueryReport} report */
 function rebuild_selected_workdays(report) {
 	const data = /** @type {WMRow[]} */ (/** @type {unknown} */ (report.data || []));
 	const workday_rows = data.filter((row) => row.row_type === "workday");
@@ -547,7 +559,7 @@ function rebuild_selected_workdays(report) {
 
 	let rows;
 	if (selected.length) {
-		// Groups expand to their workdays; workday and punch rows stand for their own day
+		// Groups expand to their workdays; workday and shift rows stand for their own day
 		rows = selected.flatMap((row) => {
 			if (row.row_type !== "group") return [row];
 			return workday_rows.filter((wd) =>

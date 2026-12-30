@@ -3,7 +3,7 @@ title: Clock in and out
 description: Scan a badge at the badge kiosk or the Employee Clock-in/out form, enter a time by hand, and see how a scan becomes an IN or an OUT.
 nav_title: Clock in and out
 order: 4
-updated: 2026-11-02
+updated: 2026-12-29
 ---
 
 Two kiosk pages record punches. Each runs in a browser signed in as a **Timeclock Kiosk** user (see [Set up a kiosk](configuration.md#set-up-a-kiosk)), and each records an Employee Checkin for the employee whose badge was scanned.
@@ -53,7 +53,7 @@ When an employee forgot to punch, they can enter the time at the form:
 
 ![The Employee Clock-in/out kiosk form with the time entered by hand: the date, the time and a Clock In or Clock Out choice, then the badge scan](screenshots/clock-in-form-light.webp)
 
-The punch is recorded with **Manual Override** ticked, and the Workday Management report shows it as **Manual** in the **Override** column. A time in the future is refused with a "Time Traveler!" message, and no punch is recorded.
+The punch is recorded with **Manual Override** ticked. A time in the future is refused with a "Time Traveler!" message, and no punch is recorded.
 
 **Reload Form** clears the form. The form also reloads itself every hour.
 
