@@ -3,7 +3,7 @@ title: Configuration
 description: Set up a kiosk, the one setting in Timeclock Settings, the roles the app checks, and a reference of everything the app adds to a site.
 nav_title: Configuration
 order: 2
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 
 Employee Timeclock has one settings page, Timeclock Settings, with one field. The rest is configured through users, roles and fields on documents you already use. This page sets up a kiosk, lists every setting, then lists everything the app adds to your site.
@@ -95,14 +95,14 @@ The app has no scheduled jobs.
 
 ### Whitelisted methods
 
-| Method                                                                                          | Called by                                                                                                                                                 |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `employee_timeclock.kiosk.issue_badge`, `revoke_badge`                                          | The Employee form's **Timeclock** menu. HR Manager and System Manager only.                                                                               |
-| `employee_timeclock.timeclock.api.submit_checkin`                                               | The Employee Clock-in/out form. Timeclock Kiosk only, rate limited.                                                                                       |
-| `employee_timeclock.www.timeclock.authenticate_employee`, `log_in_employee`, `log_out_employee` | The badge kiosk. Timeclock Kiosk only; badge scans are rate limited.                                                                                      |
-| `employee_timeclock.www.job_timeclock.job_timeclock.*`                                          | The job time tracker: work orders, operations, timers, machine timers, workstations and the device's IP and MAC address.                                  |
-| `employee_timeclock.timeclock.doctype.workday.workday.bulk_add_punches`                         | The **Bulk Add** dialog.                                                                                                                                  |
-| `employee_timeclock.timeclock.report.workday_management.workday_management.*`                   | The Workday Management report: `update_checkin`, `set_punch_hours`, `add_checkin`, `delete_checkins` and `rebuild_workdays`. Each needs write on Workday. |
+| Method                                                                                          | Called by                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `employee_timeclock.kiosk.issue_badge`, `revoke_badge`                                          | The Employee form's **Timeclock** menu. HR Manager and System Manager only.                                                                                                    |
+| `employee_timeclock.timeclock.api.submit_checkin`                                               | The Employee Clock-in/out form. Timeclock Kiosk only, rate limited.                                                                                                            |
+| `employee_timeclock.www.timeclock.authenticate_employee`, `log_in_employee`, `log_out_employee` | The badge kiosk. Timeclock Kiosk only; badge scans are rate limited.                                                                                                           |
+| `employee_timeclock.www.job_timeclock.job_timeclock.*`                                          | The job time tracker: work orders, operations, timers, machine timers, workstations and the device's IP and MAC address.                                                       |
+| `employee_timeclock.timeclock.doctype.workday.workday.bulk_add_punches`                         | The **Bulk Add** dialog.                                                                                                                                                       |
+| `employee_timeclock.timeclock.report.workday_management.workday_management.*`                   | The Workday Management report: `update_checkin`, `set_punch_hours`, `add_checkin`, `add_missing_punch`, `delete_checkins` and `rebuild_workdays`. Each needs write on Workday. |
 
 The app was called `timeclock` before it was renamed. `hooks.py` maps the old dotted paths of these methods (`timeclock.kiosk.issue_badge` and the like) to the new ones, for cached pages and bookmarks that still use them.
 

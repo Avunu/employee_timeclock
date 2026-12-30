@@ -3,7 +3,7 @@ title: How it works
 description: "The design behind Employee Timeclock: badges and kiosk sessions, the shift pairing rule, the two-way Workday sync, and the job time tracker's timers."
 nav_title: How it works
 order: 10
-updated: 2026-11-02
+updated: 2026-12-29
 ---
 
 This page describes the design behind the code, for developers. For commands and the build, see [Develop Employee Timeclock](README.md).
@@ -63,7 +63,7 @@ Every punch is an Employee Checkin whose device ID says where it came from: `Emp
 
 ## The Workday Management report
 
-`report/workday_management/workday_management.py` builds a tree from the Workdays in range and `get_shifts` over the same range, keyed by employee and date, so punches that never got a Workday still show. `_get_issues` computes each day's statuses in priority order. The JavaScript makes the grid editable: a time cell posts to `update_checkin`, an OUT's hours to `set_punch_hours`, a new punch to `add_checkin`, and the **Manage** menu calls `delete_checkins` and `rebuild_workdays`. Each method checks write permission on Workday, then resyncs through `shifts.resync_around` or `sync_workday`. The grid saves the open tree nodes before a refresh and restores them after.
+`report/workday_management/workday_management.py` builds a tree from the Workdays in range and `get_shifts` over the same range, keyed by employee and date, so punches that never got a Workday still show. `_get_issues` computes each day's statuses in priority order. The JavaScript makes the grid editable: each shift is one row, whose In and Out cells post a changed time to `update_checkin`, a cleared one to `delete_checkins` and a missing one to `add_missing_punch`; its hours post to `set_punch_hours`, a new punch to `add_checkin`, and the **Manage** menu calls `rebuild_workdays`. Each method checks write permission on Workday, then resyncs through `shifts.resync_around` or `sync_workday`. The grid saves the open tree nodes before a refresh and restores them after.
 
 ## The job time tracker
 
