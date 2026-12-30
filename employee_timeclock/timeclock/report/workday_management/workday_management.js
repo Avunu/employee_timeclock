@@ -167,7 +167,8 @@ frappe.provide("frappe.query_reports")["Workday Management"] = {
 			}
 			const time = frappe.utils.escape_html(String(value || ""));
 			if (!name) return time;
-			return `${time} <a class="text-muted" href="/app/employee-checkin/${encodeURIComponent(name)}" target="_blank" title="${__("Open Employee Checkin")}">↗</a>`;
+			const link_label = __("Open Employee Checkin");
+			return `${time} <a class="text-muted" href="/app/employee-checkin/${encodeURIComponent(name)}" target="_blank" title="${link_label}" aria-label="${link_label}">↗</a>`;
 		}
 
 		// ── Workday link only on workday rows; shift rows sit right beneath it ──
