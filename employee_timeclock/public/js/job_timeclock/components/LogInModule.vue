@@ -1,6 +1,6 @@
 <template>
 	<div class="backdrop">
-		<Card class="card">
+		<div class="card">
 			<h3>Username:</h3>
 			<input type="email" required v-model="email" />
 			<h3>Password:</h3>
@@ -10,19 +10,18 @@
 				<Button @click="submit_login(email, password)" theme="blue" variant="solid"> Submit </Button>
 				<Button @click="return_trigger" theme="gray" variant="outline"> Return </Button>
 			</div>
-		</Card>
+		</div>
 	</div>
 </template>
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import { Card, Button } from "frappe-ui";
+import { Button } from "frappe-ui";
 import { api } from "../client";
 
 export default defineComponent({
 	name: "LogInModule",
 	components: {
-		Card,
 		Button,
 	},
 	data(): {
