@@ -3,8 +3,6 @@
 
 import { defineConfig } from "vite";
 import autoprefixer from "autoprefixer";
-import tailwindcss from "tailwindcss";
-import nesting from "tailwindcss/nesting";
 import Vue from "@vitejs/plugin-vue";
 import Icons from "unplugin-icons/vite";
 import IconsResolver from "unplugin-icons/resolver";
@@ -20,6 +18,12 @@ import type { Plugin, ResolvedConfig } from "vite";
 // point the compiler at the TS 6 copy (the `typescript6` alias), the same instance plugin-vue loads.
 const require = createRequire(import.meta.url);
 require("vue/compiler-sfc").registerTS(() => require("typescript6"));
+
+// Tailwind is frappe-ui's peer dependency (tailwindcss >=3.4.2 <4), not a direct one of this app, so
+// load its PostCSS plugins from frappe-ui's own install, the same copy its preset comes from.
+const requireFromFrappeUI = createRequire(import.meta.resolve("frappe-ui"));
+const tailwindcss = requireFromFrappeUI("tailwindcss");
+const nesting = requireFromFrappeUI("tailwindcss/nesting");
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
