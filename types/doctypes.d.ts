@@ -40,7 +40,6 @@ declare global {
 		"Appointment Booking Slots": FrappeDocTypeFields.AppointmentBookingSlots;
 		"Appointment Letter": FrappeDocTypeFields.AppointmentLetter;
 		"Appointment Letter Template": FrappeDocTypeFields.AppointmentLetterTemplate;
-		"Appointment Letter content": FrappeDocTypeFields.AppointmentLettercontent;
 		"Appraisal": FrappeDocTypeFields.Appraisal;
 		"Appraisal Cycle": FrappeDocTypeFields.AppraisalCycle;
 		"Appraisal Goal": FrappeDocTypeFields.AppraisalGoal;
@@ -68,6 +67,7 @@ declare global {
 		"Asset Repair": FrappeDocTypeFields.AssetRepair;
 		"Asset Repair Consumed Item": FrappeDocTypeFields.AssetRepairConsumedItem;
 		"Asset Repair Purchase Invoice": FrappeDocTypeFields.AssetRepairPurchaseInvoice;
+		"Asset Request": FrappeDocTypeFields.AssetRequest;
 		"Asset Shift Allocation": FrappeDocTypeFields.AssetShiftAllocation;
 		"Asset Shift Factor": FrappeDocTypeFields.AssetShiftFactor;
 		"Asset Value Adjustment": FrappeDocTypeFields.AssetValueAdjustment;
@@ -82,6 +82,8 @@ declare global {
 		"BOM": FrappeDocTypeFields.BOM;
 		"BOM Creator": FrappeDocTypeFields.BOMCreator;
 		"BOM Creator Item": FrappeDocTypeFields.BOMCreatorItem;
+		"BOM Creator Material": FrappeDocTypeFields.BOMCreatorMaterial;
+		"BOM Creator Operation": FrappeDocTypeFields.BOMCreatorOperation;
 		"BOM Explosion Item": FrappeDocTypeFields.BOMExplosionItem;
 		"BOM Item": FrappeDocTypeFields.BOMItem;
 		"BOM Operation": FrappeDocTypeFields.BOMOperation;
@@ -98,6 +100,7 @@ declare global {
 		"Bank Account Type": FrappeDocTypeFields.BankAccountType;
 		"Bank Clearance": FrappeDocTypeFields.BankClearance;
 		"Bank Clearance Detail": FrappeDocTypeFields.BankClearanceDetail;
+		"Bank Details Change Request": FrappeDocTypeFields.BankDetailsChangeRequest;
 		"Bank Guarantee": FrappeDocTypeFields.BankGuarantee;
 		"Bank Reconciliation Tool": FrappeDocTypeFields.BankReconciliationTool;
 		"Bank Statement Import": FrappeDocTypeFields.BankStatementImport;
@@ -140,6 +143,7 @@ declare global {
 		"Communication Medium": FrappeDocTypeFields.CommunicationMedium;
 		"Communication Medium Timeslot": FrappeDocTypeFields.CommunicationMediumTimeslot;
 		"Company": FrappeDocTypeFields.Company;
+		"Company Restriction": FrappeDocTypeFields.CompanyRestriction;
 		"Compensatory Leave Request": FrappeDocTypeFields.CompensatoryLeaveRequest;
 		"Competitor": FrappeDocTypeFields.Competitor;
 		"Competitor Detail": FrappeDocTypeFields.CompetitorDetail;
@@ -162,9 +166,6 @@ declare global {
 		"Customer Item": FrappeDocTypeFields.CustomerItem;
 		"Customer Number At Supplier": FrappeDocTypeFields.CustomerNumberAtSupplier;
 		"Customs Tariff Number": FrappeDocTypeFields.CustomsTariffNumber;
-		"Daily Work Summary": FrappeDocTypeFields.DailyWorkSummary;
-		"Daily Work Summary Group": FrappeDocTypeFields.DailyWorkSummaryGroup;
-		"Daily Work Summary Group User": FrappeDocTypeFields.DailyWorkSummaryGroupUser;
 		"Delivery Note": FrappeDocTypeFields.DeliveryNote;
 		"Delivery Note Item": FrappeDocTypeFields.DeliveryNoteItem;
 		"Delivery Schedule Item": FrappeDocTypeFields.DeliveryScheduleItem;
@@ -200,6 +201,8 @@ declare global {
 		"Employee Boarding Activity": FrappeDocTypeFields.EmployeeBoardingActivity;
 		"Employee Checkin": FrappeDocTypeFields.EmployeeCheckin;
 		"Employee Cost Center": FrappeDocTypeFields.EmployeeCostCenter;
+		"Employee Document": FrappeDocTypeFields.EmployeeDocument;
+		"Employee Document Type": FrappeDocTypeFields.EmployeeDocumentType;
 		"Employee Education": FrappeDocTypeFields.EmployeeEducation;
 		"Employee External Work History": FrappeDocTypeFields.EmployeeExternalWorkHistory;
 		"Employee Feedback Criteria": FrappeDocTypeFields.EmployeeFeedbackCriteria;
@@ -215,6 +218,7 @@ declare global {
 		"Employee Onboarding Template": FrappeDocTypeFields.EmployeeOnboardingTemplate;
 		"Employee Other Income": FrappeDocTypeFields.EmployeeOtherIncome;
 		"Employee Performance Feedback": FrappeDocTypeFields.EmployeePerformanceFeedback;
+		"Employee Profile Section": FrappeDocTypeFields.EmployeeProfileSection;
 		"Employee Promotion": FrappeDocTypeFields.EmployeePromotion;
 		"Employee Property History": FrappeDocTypeFields.EmployeePropertyHistory;
 		"Employee Referral": FrappeDocTypeFields.EmployeeReferral;
@@ -263,7 +267,6 @@ declare global {
 		"Holiday": FrappeDocTypeFields.Holiday;
 		"Holiday List": FrappeDocTypeFields.HolidayList;
 		"Holiday List Assignment": FrappeDocTypeFields.HolidayListAssignment;
-		"Identification Document Type": FrappeDocTypeFields.IdentificationDocumentType;
 		"Import Supplier Invoice": FrappeDocTypeFields.ImportSupplierInvoice;
 		"Income Tax Slab": FrappeDocTypeFields.IncomeTaxSlab;
 		"Income Tax Slab Other Charges": FrappeDocTypeFields.IncomeTaxSlabOtherCharges;
@@ -297,6 +300,7 @@ declare global {
 		"Item Price": FrappeDocTypeFields.ItemPrice;
 		"Item Quality Inspection Parameter": FrappeDocTypeFields.ItemQualityInspectionParameter;
 		"Item Reorder": FrappeDocTypeFields.ItemReorder;
+		"Item Standard Cost": FrappeDocTypeFields.ItemStandardCost;
 		"Item Supplier": FrappeDocTypeFields.ItemSupplier;
 		"Item Tax": FrappeDocTypeFields.ItemTax;
 		"Item Tax Template": FrappeDocTypeFields.ItemTaxTemplate;
@@ -315,6 +319,7 @@ declare global {
 		"Job Card Secondary Item": FrappeDocTypeFields.JobCardSecondaryItem;
 		"Job Card Time Log": FrappeDocTypeFields.JobCardTimeLog;
 		"Job Offer": FrappeDocTypeFields.JobOffer;
+		"Job Offer Component": FrappeDocTypeFields.JobOfferComponent;
 		"Job Offer Term": FrappeDocTypeFields.JobOfferTerm;
 		"Job Offer Term Template": FrappeDocTypeFields.JobOfferTermTemplate;
 		"Job Opening": FrappeDocTypeFields.JobOpening;
@@ -477,6 +482,8 @@ declare global {
 		"Production Plan Material Request Warehouse": FrappeDocTypeFields.ProductionPlanMaterialRequestWarehouse;
 		"Production Plan Sales Order": FrappeDocTypeFields.ProductionPlanSalesOrder;
 		"Production Plan Sub Assembly Item": FrappeDocTypeFields.ProductionPlanSubAssemblyItem;
+		"Proforma Invoice": FrappeDocTypeFields.ProformaInvoice;
+		"Proforma Invoice Item": FrappeDocTypeFields.ProformaInvoiceItem;
 		"Project": FrappeDocTypeFields.Project;
 		"Project Template": FrappeDocTypeFields.ProjectTemplate;
 		"Project Template Task": FrappeDocTypeFields.ProjectTemplateTask;
@@ -859,7 +866,7 @@ declare global {
 		 */
 		interface AccountingDimensionFilter {
 			/** Accounting Dimension · Select */
-			accounting_dimension?: string | null;
+			accounting_dimension?: "Cost Center" | "Project" | "" | null;
 			/** Allow Or Restrict Dimension · Select */
 			allow_or_restrict?: "Allow" | "Restrict" | "" | null;
 			/** Applicable On Account · Table → Applicable On Account */
@@ -1314,22 +1321,40 @@ declare global {
 		 * `hrms/hrms/hr/doctype/appointment_letter/appointment_letter.json`
 		 */
 		interface AppointmentLetter {
+			/** Job Offer · Link → Job Offer */
+			job_offer?: string | null;
 			/** Applicant Name · Data */
 			applicant_name?: string | null;
-			/** Appointment Date · Date */
-			appointment_date?: string | null;
-			/** Appointment Letter Template · Link → Appointment Letter Template */
-			appointment_letter_template?: string | null;
-			/** Introduction · Long Text */
-			introduction?: string | null;
-			/** Job Applicant · Link → Job Applicant */
-			job_applicant?: string | null;
+			/** Applicant Email Address · Data */
+			applicant_email?: string | null;
+			/** Employee · Link → Employee */
+			employee?: string | null;
 			/** Company · Link → Company */
 			company?: string | null;
-			/** Closing Notes · Text */
-			closing_notes?: string | null;
-			/** Terms · Table → Appointment Letter content */
-			terms: FrappeChildRow<"Appointment Letter content">[];
+			/** Letter Date · Date */
+			letter_date?: string | null;
+			/** Date of Joining · Date */
+			appointment_date?: string | null;
+			/** Address · Small Text */
+			address?: string | null;
+			/** Shift · Link → Shift Type */
+			shift_type?: string | null;
+			/** Start Time · Time */
+			start_time?: string | null;
+			/** End Time · Time */
+			end_time?: string | null;
+			/** Appointment Letter Template · Link → Appointment Letter Template */
+			appointment_letter_template?: string | null;
+			/** Letter Head · Link → Letter Head */
+			letter_head?: string | null;
+			/** Print Format · Link → Print Format */
+			appointment_letter_print_format?: string | null;
+			/** Sign to show on appointment letter · Attach Image */
+			signature?: string | null;
+			/** Letter Body · Text Editor */
+			letter_body?: string | null;
+			/** Total Working Hours · Float */
+			working_hours?: number | null;
 		}
 
 		/**
@@ -1337,27 +1362,12 @@ declare global {
 		 * `hrms/hrms/hr/doctype/appointment_letter_template/appointment_letter_template.json`
 		 */
 		interface AppointmentLetterTemplate {
-			/** Introduction · Long Text */
-			introduction?: string | null;
-			/** Closing Notes · Text */
-			closing_notes?: string | null;
-			/** Terms · Table → Appointment Letter content */
-			terms: FrappeChildRow<"Appointment Letter content">[];
 			/** Template Name · Data */
 			template_name?: string | null;
-		}
-
-		/**
-		 * DocType "Appointment Letter content" — hrms, module HR.
-		 * `hrms/hrms/hr/doctype/appointment_letter_content/appointment_letter_content.json`
-		 */
-		interface AppointmentLettercontent {
-			/** The DocTypes on this bench with a Table of Appointment Letter content: the forms its events run on. */
-			parenttype: "Appointment Letter" | "Appointment Letter Template";
-			/** Title · Data */
-			title?: string | null;
-			/** Description · Long Text */
-			description?: string | null;
+			/** Letter Body · Text Editor */
+			letter_body?: string | null;
+			/** Default · Check */
+			is_default?: 0 | 1;
 		}
 
 		/**
@@ -1655,6 +1665,8 @@ declare global {
 			total_asset_cost?: number | null;
 			/** Additional Asset Cost · Currency */
 			additional_asset_cost?: number | null;
+			/** Value Adjustment Amount · Currency */
+			value_adjustment_amount?: number | null;
 			/** Purchase Amount · Currency */
 			purchase_amount?: number | null;
 			/** Opening Number of Booked Depreciations · Int */
@@ -1932,8 +1944,12 @@ declare global {
 			expected_value_after_useful_life?: number | null;
 			/** Value After Depreciation · Currency */
 			value_after_depreciation?: number | null;
+			/** Value Adjustment Amount · Currency */
+			value_adjustment_amount?: number | null;
 			/** Rate of Depreciation (%) · Percent */
 			rate_of_depreciation?: number | null;
+			/** Is Rate of Depreciation Entered · Check */
+			is_rate_of_depreciation_entered?: 0 | 1;
 			/** Salvage Value Percentage · Percent */
 			salvage_value_percentage?: number | null;
 			/** Depreciate based on daily pro-rata · Check */
@@ -1953,7 +1969,7 @@ declare global {
 		interface AssetMaintenance {
 			/** Asset Name · Link → Asset */
 			asset_name?: string | null;
-			/** Asset Category · Read Only */
+			/** Asset Category · Link → Asset Category */
 			asset_category?: string | null;
 			/** Item Code · Read Only */
 			item_code?: string | null;
@@ -2149,6 +2165,8 @@ declare global {
 			total_repair_cost?: number | null;
 			/** Increase In Asset Life(Months) · Int */
 			increase_in_asset_life?: number | null;
+			/** Asset Value Updated · Check */
+			asset_value_updated?: 0 | 1;
 			/** Company · Link → Company */
 			company?: string | null;
 			/** Repair Purchase Invoices · Table → Asset Repair Purchase Invoice */
@@ -2196,6 +2214,39 @@ declare global {
 		}
 
 		/**
+		 * DocType "Asset Request" — hrms, module HR.
+		 * `hrms/hrms/hr/doctype/asset_request/asset_request.json`
+		 */
+		interface AssetRequest {
+			/** Request Type · Select */
+			request_type?: "Issue" | "Return" | "" | null;
+			/** Employee · Link → Employee */
+			employee?: string | null;
+			/** Employee Name · Data */
+			employee_name?: string | null;
+			/** Department · Link → Department */
+			department?: string | null;
+			/** Company · Link → Company */
+			company?: string | null;
+			/** Status · Select */
+			status?: "Open" | "Approved" | "Rejected" | "Cancelled" | "" | null;
+			/** Asset Category · Link → Asset Category */
+			asset_category?: string | null;
+			/** Required By · Date */
+			required_by?: string | null;
+			/** Asset · Link → Asset */
+			asset?: string | null;
+			/** Asset Name · Data */
+			asset_name?: string | null;
+			/** Reason · Small Text */
+			reason?: string | null;
+			/** Amended From · Link → Asset Request */
+			amended_from?: string | null;
+			/** Rejection Reason · Small Text */
+			rejection_reason?: string | null;
+		}
+
+		/**
 		 * DocType "Asset Shift Allocation" — erpnext, module Assets.
 		 * `erpnext/erpnext/assets/doctype/asset_shift_allocation/asset_shift_allocation.json`
 		 */
@@ -2206,6 +2257,8 @@ declare global {
 			asset?: string | null;
 			/** Finance Book · Link → Finance Book */
 			finance_book?: string | null;
+			/** Previous Depreciation Schedule · Link → Asset Depreciation Schedule */
+			previous_depreciation_schedule?: string | null;
 			/** Depreciation Schedule · Table → Depreciation Schedule */
 			depreciation_schedule: FrappeChildRow<"Depreciation Schedule">[];
 			/** Naming Series · Select */
@@ -2531,7 +2584,7 @@ declare global {
 			bom_creator?: string | null;
 			/** BOM Creator Item · Data */
 			bom_creator_item?: string | null;
-			/** Track Semi Finished Goods · Check */
+			/** Produce Item per Operation · Check */
 			track_semi_finished_goods?: 0 | 1;
 			/** Default Source Warehouse · Link → Warehouse */
 			default_source_warehouse?: string | null;
@@ -2558,8 +2611,24 @@ declare global {
 		 * `erpnext/erpnext/manufacturing/doctype/bom_creator/bom_creator.json`
 		 */
 		interface BOMCreator {
+			/** Design Name · Data */
+			design_name?: string | null;
+			/** Finished Good · Link → Item */
+			item_code?: string | null;
 			/** Company · Link → Company */
 			company?: string | null;
+			/** Design File · Attach */
+			design_file?: string | null;
+			/** Produce Item per Operation · Check */
+			track_semi_finished_goods?: 0 | 1;
+			/** Finished Good Quantity · Float */
+			qty?: number | null;
+			/** Items · Table → BOM Creator Item */
+			items: FrappeChildRow<"BOM Creator Item">[];
+			/** Operations · Table → BOM Creator Operation */
+			operations: FrappeChildRow<"BOM Creator Operation">[];
+			/** Materials · Table → BOM Creator Material */
+			materials: FrappeChildRow<"BOM Creator Material">[];
 			/** Rate Of Materials Based On · Select */
 			rm_cost_as_per?: "Valuation Rate" | "Last Purchase Rate" | "Price List" | "" | null;
 			/** Price List · Link → Price List */
@@ -2568,42 +2637,44 @@ declare global {
 			price_list_currency?: string | null;
 			/** Price List Exchange Rate · Float */
 			plc_conversion_rate?: number | null;
+			/** Set Valuation Rate Based on Source Warehouse · Check */
+			set_rate_based_on_warehouse?: 0 | 1;
+			/** Default Source Warehouse · Link → Warehouse */
+			default_warehouse?: string | null;
 			/** Currency · Link → Currency */
 			currency?: string | null;
 			/** Conversion Rate · Float */
 			conversion_rate?: number | null;
-			/** Items · Table → BOM Creator Item */
-			items: FrappeChildRow<"BOM Creator Item">[];
 			/** Total Cost · Currency */
 			raw_material_cost?: number | null;
-			/** Remarks · Text Editor */
-			remarks?: string | null;
+			/** Series · Select */
+			naming_series?: string | null;
+			/** Item Group for New Items · Link → Item Group */
+			item_group?: string | null;
+			/** Part Number · Data */
+			part_number?: string | null;
 			/** Project · Link → Project */
 			project?: string | null;
-			/** Finished Good · Link → Item */
-			item_code?: string | null;
-			/** Quantity · Float */
-			qty?: number | null;
+			/** Is Phantom BOM · Check */
+			is_phantom?: 0 | 1;
+			/** Routing · Link → Routing */
+			routing?: string | null;
+			/** Revision · Int */
+			revision?: number | null;
+			/** Previous Revision · Link → BOM Creator */
+			previous_revision?: string | null;
 			/** Item Name · Data */
 			item_name?: string | null;
 			/** UOM · Link → UOM */
 			uom?: string | null;
-			/** Item Group · Link → Item Group */
-			item_group?: string | null;
-			/** Amended From · Link → BOM Creator */
-			amended_from?: string | null;
-			/** Default Source Warehouse · Link → Warehouse */
-			default_warehouse?: string | null;
-			/** Set Valuation Rate Based on Source Warehouse · Check */
-			set_rate_based_on_warehouse?: 0 | 1;
 			/** Status · Select */
-			status?: "Draft" | "Submitted" | "In Progress" | "Completed" | "Failed" | "Cancelled" | "" | null;
+			status?: "Draft" | "Submitted" | "In Progress" | "Completed" | "Failed" | "Superseded" | "Cancelled" | "" | null;
+			/** Remarks · Text Editor */
+			remarks?: string | null;
 			/** Error Log · Text */
 			error_log?: string | null;
-			/** Routing · Link → Routing */
-			routing?: string | null;
-			/** Is Phantom Item · Check */
-			is_phantom?: 0 | 1;
+			/** Amended From · Link → BOM Creator */
+			amended_from?: string | null;
 		}
 
 		/**
@@ -2613,22 +2684,40 @@ declare global {
 		interface BOMCreatorItem {
 			/** The DocTypes on this bench with a Table of BOM Creator Item: the forms its events run on. */
 			parenttype: "BOM Creator";
+			/** Part Number · Data */
+			part_number?: string | null;
+			/** Part Name · Data */
+			part_name?: string | null;
+			/** Quantity · Float */
+			qty?: number | null;
+			/** Design Quantity · Float */
+			design_quantity?: number | null;
+			/** Node · Int */
+			node_id?: number | null;
+			/** Parent Node · Int */
+			parent_node_id?: number | null;
+			/** Is Assembly · Check */
+			is_expandable?: 0 | 1;
+			/** Source · Select */
+			source?: "CAD File" | "Manual" | "" | null;
+			/** Change · Select */
+			change_type?: "Added" | "Quantity Changed" | "" | null;
+			/** Exclude from BOM · Check */
+			exclude_from_bom?: 0 | 1;
+			/** Small Text */
+			description?: string | null;
 			/** Item Code · Link → Item */
 			item_code?: string | null;
 			/** Item Name · Data */
 			item_name?: string | null;
 			/** Item Group · Link → Item Group */
 			item_group?: string | null;
-			/** Finished Goods Item · Link → Item */
-			fg_item?: string | null;
-			/** Is Expandable · Check */
-			is_expandable?: 0 | 1;
-			/** Small Text */
-			description?: string | null;
-			/** Qty · Float */
-			qty?: number | null;
-			/** Rate · Currency */
-			rate?: number | null;
+			/** Is Phantom Item · Check */
+			is_phantom_item?: 0 | 1;
+			/** Sourced by Supplier · Check */
+			sourced_by_supplier?: 0 | 1;
+			/** BOM Created · Check */
+			bom_created?: 0 | 1;
 			/** UOM · Link → UOM */
 			uom?: string | null;
 			/** Stock Qty · Float */
@@ -2637,30 +2726,74 @@ declare global {
 			conversion_factor?: number | null;
 			/** Stock UOM · Link → UOM */
 			stock_uom?: string | null;
+			/** Rate · Currency */
+			rate?: number | null;
 			/** Amount · Currency */
 			amount?: number | null;
-			/** Do Not Explode · Check */
-			do_not_explode?: 0 | 1;
-			/** Instruction · Small Text */
-			instruction?: string | null;
-			/** Base Amount · Currency */
-			base_amount?: number | null;
 			/** Base Rate · Currency */
 			base_rate?: number | null;
-			/** Sourced by Supplier · Check */
-			sourced_by_supplier?: 0 | 1;
-			/** Finished Goods Reference · Data */
-			fg_reference_id?: string | null;
-			/** Parent Row No · Data */
-			parent_row_no?: string | null;
-			/** BOM Created · Check */
-			bom_created?: 0 | 1;
+			/** Base Amount · Currency */
+			base_amount?: number | null;
+			/** Do Not Explode · Check */
+			do_not_explode?: 0 | 1;
+			/** BOM No · Link → BOM */
+			bom_no?: string | null;
 			/** Operation · Link → Operation */
 			operation?: string | null;
-			/** Is Subcontracted · Check */
-			is_subcontracted?: 0 | 1;
-			/** Is Phantom Item · Check */
-			is_phantom_item?: 0 | 1;
+			/** Instruction · Small Text */
+			instruction?: string | null;
+			/** 3D Model · Attach */
+			model_file?: string | null;
+			/** Placements in Model · JSON */
+			placements?: unknown;
+		}
+
+		/**
+		 * DocType "BOM Creator Material" — erpnext, module Manufacturing.
+		 * `erpnext/erpnext/manufacturing/doctype/bom_creator_material/bom_creator_material.json`
+		 */
+		interface BOMCreatorMaterial {
+			/** The DocTypes on this bench with a Table of BOM Creator Material: the forms its events run on. */
+			parenttype: "BOM Creator";
+			/** BOM Node · Int */
+			bom_node_id?: number | null;
+			/** Operation ID · Int */
+			operation_id?: number | null;
+			/** Output of Operation ID · Int */
+			from_operation_id?: number | null;
+			/** Part Node · Int */
+			part_node_id?: number | null;
+			/** Item Code · Link → Item */
+			item_code?: string | null;
+			/** Quantity · Float */
+			qty?: number | null;
+			/** UOM · Link → UOM */
+			uom?: string | null;
+		}
+
+		/**
+		 * DocType "BOM Creator Operation" — erpnext, module Manufacturing.
+		 * `erpnext/erpnext/manufacturing/doctype/bom_creator_operation/bom_creator_operation.json`
+		 */
+		interface BOMCreatorOperation {
+			/** The DocTypes on this bench with a Table of BOM Creator Operation: the forms its events run on. */
+			parenttype: "BOM Creator";
+			/** Operation ID · Int */
+			operation_id?: number | null;
+			/** BOM Node · Int */
+			bom_node_id?: number | null;
+			/** Operation · Link → Operation */
+			operation?: string | null;
+			/** Workstation Type · Link → Workstation Type */
+			workstation_type?: string | null;
+			/** Operation Time (Minutes) · Float */
+			time_in_mins?: number | null;
+			/** Output Node · Int */
+			output_node_id?: number | null;
+			/** Output Item · Link → Item */
+			output_item?: string | null;
+			/** Output Quantity · Float */
+			output_quantity?: number | null;
 		}
 
 		/**
@@ -2802,13 +2935,13 @@ declare global {
 			set_cost_based_on_bom_qty?: 0 | 1;
 			/** Workstation Type · Link → Workstation Type */
 			workstation_type?: string | null;
-			/** FG / Semi FG Item · Link → Item */
+			/** Output Item · Link → Item */
 			finished_good?: string | null;
-			/** BOM No · Link → BOM */
+			/** Output Item BOM · Link → BOM */
 			bom_no?: string | null;
-			/** Qty to Produce · Float */
+			/** Output Qty · Float */
 			finished_good_qty?: number | null;
-			/** Is Final Finished Good · Check */
+			/** Last Step · Check */
 			is_final_finished_good?: 0 | 1;
 			/** WIP Warehouse · Link → Warehouse */
 			wip_warehouse?: string | null;
@@ -2973,7 +3106,7 @@ declare global {
 			website?: string | null;
 			/** Bank Transaction Mapping · Table → Bank Transaction Mapping */
 			bank_transaction_mapping: FrappeChildRow<"Bank Transaction Mapping">[];
-			/** Plaid Access Token · Data */
+			/** Plaid Access Token · Password */
 			plaid_access_token?: string | null;
 		}
 
@@ -3103,6 +3236,39 @@ declare global {
 			cheque_date?: string | null;
 			/** Clearance Date · Date */
 			clearance_date?: string | null;
+		}
+
+		/**
+		 * DocType "Bank Details Change Request" — hrms, module HR.
+		 * `hrms/hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json`
+		 */
+		interface BankDetailsChangeRequest {
+			/** Employee · Link → Employee */
+			employee?: string | null;
+			/** Employee Name · Data */
+			employee_name?: string | null;
+			/** Department · Link → Department */
+			department?: string | null;
+			/** Company · Link → Company */
+			company?: string | null;
+			/** Status · Select */
+			status?: "Open" | "Approved" | "Rejected" | "Cancelled" | "" | null;
+			/** Bank Name · Data */
+			bank_name?: string | null;
+			/** Bank A/C No. · Data */
+			bank_ac_no?: string | null;
+			/** IFSC Code · Data */
+			ifsc_code?: string | null;
+			/** IBAN · Data */
+			iban?: string | null;
+			/** Proof · Attach */
+			proof?: string | null;
+			/** Reason · Small Text */
+			reason?: string | null;
+			/** Amended From · Link → Bank Details Change Request */
+			amended_from?: string | null;
+			/** Rejection Reason · Small Text */
+			rejection_reason?: string | null;
 		}
 
 		/**
@@ -3738,6 +3904,8 @@ declare global {
 			budget_amount?: number | null;
 			/** Revision Of · Data */
 			revision_of?: string | null;
+			/** Commitment Version · Int */
+			commitment_version?: number | null;
 			/** Distribute Equally · Check */
 			distribute_equally?: 0 | 1;
 			/** From Fiscal Year · Link → Fiscal Year */
@@ -4107,6 +4275,8 @@ declare global {
 		interface ChequePrintTemplate {
 			/** Has Print Format · Check */
 			has_print_format?: 0 | 1;
+			/** Print Format Creation · Datetime */
+			print_format_creation?: string | null;
 			/** Bank Name · Data */
 			bank_name?: string | null;
 			/** Cheque Size · Select */
@@ -4339,6 +4509,10 @@ declare global {
 			default_inventory_account?: string | null;
 			/** Stock Adjustment Account · Link → Account */
 			stock_adjustment_account?: string | null;
+			/** Default Purchase Price Variance Account · Link → Account */
+			default_purchase_price_variance_account?: string | null;
+			/** Default Manufacturing Variance Account · Link → Account */
+			default_manufacturing_variance_account?: string | null;
 			/** Stock Received But Not Billed · Link → Account */
 			stock_received_but_not_billed?: string | null;
 			/** Accumulated Depreciation Account · Link → Account */
@@ -4443,6 +4617,17 @@ declare global {
 			accounts_frozen_till_date?: string | null;
 			/** Roles Allowed to Set and Edit Frozen Account Entries · Link → Role */
 			role_allowed_for_frozen_entries?: string | null;
+		}
+
+		/**
+		 * DocType "Company Restriction" — erpnext, module Stock.
+		 * `erpnext/erpnext/stock/doctype/company_restriction/company_restriction.json`
+		 */
+		interface CompanyRestriction {
+			/** The DocTypes on this bench with a Table of Company Restriction: the forms its events run on. */
+			parenttype: "Customer" | "Item" | "Supplier";
+			/** Company · Link → Company */
+			company?: string | null;
 		}
 
 		/**
@@ -4813,6 +4998,10 @@ declare global {
 			industry?: string | null;
 			/** Is Frozen · Check */
 			is_frozen?: 0 | 1;
+			/** Block Customer · Check */
+			on_hold?: 0 | 1;
+			/** Release Date · Date */
+			release_date?: string | null;
 			/** Loyalty Program · Link → Loyalty Program */
 			loyalty_program?: string | null;
 			/** Loyalty Program Tier · Data */
@@ -4835,6 +5024,10 @@ declare global {
 			tax_withholding_category?: string | null;
 			/** Opportunity · Link → Opportunity */
 			opportunity_name?: string | null;
+			/** Restrict to Companies · Check */
+			restrict_to_companies?: 0 | 1;
+			/** Allowed Companies · Table MultiSelect → Company Restriction */
+			allowed_companies: FrappeChildRow<"Company Restriction">[];
 			/** Customer Portal Users · Table → Portal User */
 			portal_users: FrappeChildRow<"Portal User">[];
 			/** Prospect · Link → Prospect */
@@ -4937,51 +5130,6 @@ declare global {
 			tariff_number?: string | null;
 			/** Description · Data */
 			description?: string | null;
-		}
-
-		/**
-		 * DocType "Daily Work Summary" — hrms, module HR.
-		 * `hrms/hrms/hr/doctype/daily_work_summary/daily_work_summary.json`
-		 */
-		interface DailyWorkSummary {
-			/** Daily Work Summary Group · Link → Daily Work Summary Group */
-			daily_work_summary_group?: string | null;
-			/** Status · Select */
-			status?: "Open" | "Sent" | "" | null;
-			/** Email Sent To · Code */
-			email_sent_to?: string | null;
-		}
-
-		/**
-		 * DocType "Daily Work Summary Group" — hrms, module HR.
-		 * `hrms/hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json`
-		 */
-		interface DailyWorkSummaryGroup {
-			/** Enabled · Check */
-			enabled?: 0 | 1;
-			/** Users · Table → Daily Work Summary Group User */
-			users: FrappeChildRow<"Daily Work Summary Group User">[];
-			/** Send Emails At · Select */
-			send_emails_at?: "00:00" | "01:00" | "02:00" | "03:00" | "04:00" | "05:00" | "06:00" | "07:00" | "08:00" | "09:00" | "10:00" | "11:00" | "12:00" | "13:00" | "14:00" | "15:00" | "16:00" | "17:00" | "18:00" | "19:00" | "20:00" | "21:00" | "22:00" | "23:00" | "" | null;
-			/** Holiday List · Link → Holiday List */
-			holiday_list?: string | null;
-			/** Subject · Data */
-			subject?: string | null;
-			/** Message · Text Editor */
-			message?: string | null;
-		}
-
-		/**
-		 * DocType "Daily Work Summary Group User" — hrms, module HR.
-		 * `hrms/hrms/hr/doctype/daily_work_summary_group_user/daily_work_summary_group_user.json`
-		 */
-		interface DailyWorkSummaryGroupUser {
-			/** The DocTypes on this bench with a Table of Daily Work Summary Group User: the forms its events run on. */
-			parenttype: "Daily Work Summary Group";
-			/** User · Link → User */
-			user?: string | null;
-			/** email · Read Only */
-			email?: string | null;
 		}
 
 		/**
@@ -5356,6 +5504,8 @@ declare global {
 			use_serial_batch_fields?: 0 | 1;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Qty (Company) · Float */
 			company_total_stock?: number | null;
 			/** Against Pick List · Link → Pick List */
@@ -5707,6 +5857,8 @@ declare global {
 			grand_total?: number | null;
 			/** Status · Select */
 			status?: "Draft" | "Resolved" | "Unresolved" | "Cancelled" | "" | null;
+			/** Superseded By · Link → Dunning */
+			superseded_by?: string | null;
 			/** Income Account · Link → Account */
 			income_account?: string | null;
 			/** Overdue Payments · Table → Overdue Payment */
@@ -6369,6 +6521,48 @@ declare global {
 		}
 
 		/**
+		 * DocType "Employee Document" — hrms, module HR.
+		 * `hrms/hrms/hr/doctype/employee_document/employee_document.json`
+		 */
+		interface EmployeeDocument {
+			/** No DocType on this bench has a Table of Employee Document. */
+			parenttype: string;
+			/** Document Type · Link → Employee Document Type */
+			document_type?: string | null;
+			/** Attachment · Attach */
+			attachment?: string | null;
+			/** Document Number · Data */
+			document_number?: string | null;
+			/** Expiry Date · Date */
+			expiry_date?: string | null;
+			/** Status · Select */
+			status?: "Pending" | "Submitted" | "Verified" | "Rejected" | "" | null;
+			/** Due Date · Date */
+			due_date?: string | null;
+			/** Remarks · Small Text */
+			remarks?: string | null;
+			/** Verified On · Date */
+			verified_on?: string | null;
+		}
+
+		/**
+		 * DocType "Employee Document Type" — hrms, module HR.
+		 * `hrms/hrms/hr/doctype/employee_document_type/employee_document_type.json`
+		 */
+		interface EmployeeDocumentType {
+			/** Document Type · Data */
+			document_type?: string | null;
+			/** Required from Every Employee · Check */
+			is_required?: 0 | 1;
+			/** Has a Number · Check */
+			has_number?: 0 | 1;
+			/** Has an Expiry Date · Check */
+			has_expiry?: 0 | 1;
+			/** Description · Small Text */
+			description?: string | null;
+		}
+
+		/**
 		 * DocType "Employee Education" — erpnext, module Setup.
 		 * `erpnext/erpnext/setup/doctype/employee_education/employee_education.json`
 		 */
@@ -6692,6 +6886,21 @@ declare global {
 		}
 
 		/**
+		 * DocType "Employee Profile Section" — hrms, module HR.
+		 * `hrms/hrms/hr/doctype/employee_profile_section/employee_profile_section.json`
+		 */
+		interface EmployeeProfileSection {
+			/** No DocType on this bench has a Table of Employee Profile Section. */
+			parenttype: string;
+			/** Section Type · Select */
+			section_type?: "Cover" | "Headline" | "Text" | "Tags" | "Photos" | "Links" | "" | null;
+			/** Title · Data */
+			title?: string | null;
+			/** Content · Long Text */
+			content?: string | null;
+		}
+
+		/**
 		 * DocType "Employee Promotion" — hrms, module HR.
 		 * `hrms/hrms/hr/doctype/employee_promotion/employee_promotion.json`
 		 */
@@ -6700,6 +6909,8 @@ declare global {
 			employee?: string | null;
 			/** Employee Name · Data */
 			employee_name?: string | null;
+			/** Employee Email · Data */
+			employee_email?: string | null;
 			/** Department · Link → Department */
 			department?: string | null;
 			/** Promotion Date · Date */
@@ -6716,6 +6927,28 @@ declare global {
 			current_ctc?: number | null;
 			/** Revised CTC · Currency */
 			revised_ctc?: number | null;
+			/** Revised CTC Break-up · Table → Job Offer Component */
+			ctc_breakup: FrappeChildRow<"Job Offer Component">[];
+			/** Print Format · Link → Print Format */
+			letter_print_format?: string | null;
+			/** Sign to show on promotion letter · Attach Image */
+			signature?: string | null;
+			/** Letter Head · Link → Letter Head */
+			letter_head?: string | null;
+			/** Select Terms and Conditions · Link → Terms and Conditions */
+			select_terms?: string | null;
+			/** Terms and Conditions · Text Editor */
+			terms?: string | null;
+			/** Current Salary Structure Assignment · Link → Salary Structure Assignment */
+			current_salary_structure_assignment?: string | null;
+			/** Current Salary Structure · Link → Salary Structure */
+			current_salary_structure?: string | null;
+			/** Current Base · Currency */
+			current_base?: number | null;
+			/** Salary Structure · Link → Salary Structure */
+			salary_structure?: string | null;
+			/** Revised Base · Currency */
+			revised_base?: number | null;
 		}
 
 		/**
@@ -7619,8 +7852,6 @@ declare global {
 			company?: string | null;
 			/** Finance Book · Link → Finance Book */
 			finance_book?: string | null;
-			/** To Rename · Check */
-			to_rename?: 0 | 1;
 			/** Due Date · Date */
 			due_date?: string | null;
 			/** Is Cancelled · Check */
@@ -7821,8 +8052,8 @@ declare global {
 		 */
 		interface HRSettings {
 			name: "HR Settings";
-			/** Retirement Age (In Years) · Data */
-			retirement_age?: string | null;
+			/** Retirement Age (In Years) · Int */
+			retirement_age?: number | null;
 			/** Employee Naming By · Select */
 			emp_created_by?: "Naming Series" | "Employee Number" | "Full Name" | "" | null;
 			/** Expense Approver Mandatory In Expense Claim · Check */
@@ -7891,6 +8122,8 @@ declare global {
 			prevent_self_leave_approval?: 0 | 1;
 			/** Prevent self approval for expense claims even if user has permissions · Check */
 			prevent_self_expense_approval?: 0 | 1;
+			/** Show Organizational Chart to All Employees · Check */
+			show_org_chart_to_all_employees?: 0 | 1;
 		}
 
 		/**
@@ -7971,15 +8204,6 @@ declare global {
 			holiday_list_end?: string | null;
 			/** Assignment Starts From · Date */
 			from_date?: string | null;
-		}
-
-		/**
-		 * DocType "Identification Document Type" — hrms, module HR.
-		 * `hrms/hrms/hr/doctype/identification_document_type/identification_document_type.json`
-		 */
-		interface IdentificationDocumentType {
-			/** Identification Document Type · Data */
-			identification_document_type?: string | null;
 		}
 
 		/**
@@ -8504,7 +8728,7 @@ declare global {
 			/** Default Material Request Type · Select */
 			default_material_request_type?: "Purchase" | "Material Transfer" | "Material Issue" | "Manufacture" | "Customer Provided" | "" | null;
 			/** Valuation Method · Select */
-			valuation_method?: "FIFO" | "Moving Average" | "LIFO" | "" | null;
+			valuation_method?: "FIFO" | "Moving Average" | "LIFO" | "Standard Cost" | "" | null;
 			/** Warranty Period (in days) · Data */
 			warranty_period?: string | null;
 			/** Weight Per Unit · Float */
@@ -8513,7 +8737,7 @@ declare global {
 			weight_uom?: string | null;
 			/** Reorder level based on Warehouse · Table → Item Reorder */
 			reorder_levels: FrappeChildRow<"Item Reorder">[];
-			/** Table → UOM Conversion Detail */
+			/** UOMs · Table → UOM Conversion Detail */
 			uoms: FrappeChildRow<"UOM Conversion Detail">[];
 			/** Has Batch No · Check */
 			has_batch_no?: 0 | 1;
@@ -8611,12 +8835,14 @@ declare global {
 			is_grouped_asset?: 0 | 1;
 			/** Allow Negative Stock · Check */
 			allow_negative_stock?: 0 | 1;
-			/** Production Capacity · Int */
-			production_capacity?: number | null;
 			/** Purchase Tax Withholding Category · Link → Tax Withholding Category */
 			purchase_tax_withholding_category?: string | null;
 			/** Sales Tax Withholding Category · Link → Tax Withholding Category */
 			sales_tax_withholding_category?: string | null;
+			/** Restrict to Companies · Check */
+			restrict_to_companies?: 0 | 1;
+			/** Allowed Companies · Table MultiSelect → Company Restriction */
+			allowed_companies: FrappeChildRow<"Company Restriction">[];
 		}
 
 		/**
@@ -8741,6 +8967,10 @@ declare global {
 			expenses_added_to_stock_account?: string | null;
 			/** Expenses Added To Stock Contra Account · Link → Account */
 			expenses_added_to_stock_contra_account?: string | null;
+			/** Purchase Price Variance Account · Link → Account */
+			purchase_price_variance_account?: string | null;
+			/** Manufacturing Variance Account · Link → Account */
+			manufacturing_variance_account?: string | null;
 			/** Default Inventory Account · Link → Account */
 			default_inventory_account?: string | null;
 			/** Inventory Account Currency · Link → Currency */
@@ -8911,6 +9141,27 @@ declare global {
 			warehouse_reorder_qty?: number | null;
 			/** Material Request Type · Select */
 			material_request_type?: "Purchase" | "Transfer" | "Material Issue" | "Manufacture" | "" | null;
+		}
+
+		/**
+		 * DocType "Item Standard Cost" — erpnext, module Stock.
+		 * `erpnext/erpnext/stock/doctype/item_standard_cost/item_standard_cost.json`
+		 */
+		interface ItemStandardCost {
+			/** Series · Select */
+			naming_series?: string | null;
+			/** Item · Link → Item */
+			item_code?: string | null;
+			/** Company · Link → Company */
+			company?: string | null;
+			/** Standard Valuation Rate · Currency */
+			standard_rate?: number | null;
+			/** Effective Date · Date */
+			effective_date?: string | null;
+			/** Revaluation Entry · Link → Stock Reconciliation */
+			revaluation_entry?: string | null;
+			/** Amended From · Link → Item Standard Cost */
+			amended_from?: string | null;
 		}
 
 		/**
@@ -9229,10 +9480,8 @@ declare global {
 			backflush_from_wip_warehouse?: 0 | 1;
 			/** Is Paused · Check */
 			is_paused?: 0 | 1;
-			/** Track Semi Finished Goods · Check */
+			/** Produce Item per Operation · Check */
 			track_semi_finished_goods?: 0 | 1;
-			/** Operation Row Number · Select */
-			operation_row_number?: string | null;
 			/** Secondary Items · Table → Job Card Secondary Item */
 			secondary_items: FrappeChildRow<"Job Card Secondary Item">[];
 			/** Pending qty · Float */
@@ -9287,6 +9536,8 @@ declare global {
 			sub_operation?: string | null;
 			/** Completed Qty · Float */
 			completed_qty?: number | null;
+			/** Process Loss Qty · Float */
+			process_loss_qty?: number | null;
 		}
 
 		/**
@@ -9342,6 +9593,8 @@ declare global {
 			time_in_mins?: number | null;
 			/** Completed Qty · Float */
 			completed_qty?: number | null;
+			/** Process Loss Qty · Float */
+			process_loss_qty?: number | null;
 			/** Employee · Link → Employee */
 			employee?: string | null;
 			/** Sub Operation · Link → Operation */
@@ -9365,14 +9618,64 @@ declare global {
 			applicant_name?: string | null;
 			/** Applicant Email Address · Data */
 			applicant_email?: string | null;
-			/** Status · Select */
-			status?: "Awaiting Response" | "Accepted" | "Rejected" | "Cancelled" | "" | null;
-			/** Offer Date · Date */
-			offer_date?: string | null;
-			/** Designation · Link → Designation */
-			designation?: string | null;
 			/** Company · Link → Company */
 			company?: string | null;
+			/** Status · Select */
+			status?: "Draft" | "Ready to Send" | "Awaiting Response" | "Accepted" | "Rejected" | "Cancelled" | "" | null;
+			/** Offer Date · Date */
+			offer_date?: string | null;
+			/** Offer Valid Till · Date */
+			offer_valid_till?: string | null;
+			/** Designation · Link → Designation */
+			designation?: string | null;
+			/** Department · Link → Department */
+			department?: string | null;
+			/** Employee Grade · Link → Employee Grade */
+			grade?: string | null;
+			/** Employment Type · Link → Employment Type */
+			employment_type?: string | null;
+			/** Branch · Link → Branch */
+			branch?: string | null;
+			/** Reports To · Link → Employee */
+			reports_to?: string | null;
+			/** Date of Joining · Date */
+			date_of_joining?: string | null;
+			/** Salary Structure · Link → Salary Structure */
+			salary_structure?: string | null;
+			/** Currency · Link → Currency */
+			currency?: string | null;
+			/** Calculate Component Amount From · Select */
+			calculate_component_amount_from?: "Base and Variable" | "CTC" | "" | null;
+			/** Base · Currency */
+			base?: number | null;
+			/** Variable · Currency */
+			variable?: number | null;
+			/** Total Cost to Company (CTC) · Currency */
+			ctc?: number | null;
+			/** Gross Pay · Currency */
+			gross?: number | null;
+			/** CTC Break-up · Table → Job Offer Component */
+			ctc_breakup: FrappeChildRow<"Job Offer Component">[];
+			/** Weekly Off · Data */
+			weekly_off_days?: string | null;
+			/** Public Holidays · Int */
+			total_public_holidays?: number | null;
+			/** Leave Allocations · Table → Leave Policy Detail */
+			leave_allocations: FrappeChildRow<"Leave Policy Detail">[];
+			/** Leave Policy · Link → Leave Policy */
+			leave_policy?: string | null;
+			/** Holiday List · Link → Holiday List */
+			holiday_list?: string | null;
+			/** Probation Period (Days) · Int */
+			probation_period_days?: number | null;
+			/** Notice Period During Probation (Days) · Int */
+			notice_period_during_probation?: number | null;
+			/** Notice Period (Days) · Int */
+			notice_number_of_days?: number | null;
+			/** Working Hours · Float */
+			working_hours?: number | null;
+			/** Job Offer Term Template · Link → Job Offer Term Template */
+			job_offer_term_template?: string | null;
 			/** Job Offer Terms · Table → Job Offer Term */
 			offer_terms: FrappeChildRow<"Job Offer Term">[];
 			/** Select Terms and Conditions · Link → Terms and Conditions */
@@ -9381,12 +9684,31 @@ declare global {
 			terms?: string | null;
 			/** Letter Head · Link → Letter Head */
 			letter_head?: string | null;
-			/** Print Heading · Link → Print Heading */
-			select_print_heading?: string | null;
+			/** Print Format · Link → Print Format */
+			offer_letter_print_format?: string | null;
+			/** Sign to show on offer letter · Attach Image */
+			signature?: string | null;
 			/** Amended From · Link → Job Offer */
 			amended_from?: string | null;
-			/** Job Offer Term Template · Link → Job Offer Term Template */
-			job_offer_term_template?: string | null;
+		}
+
+		/**
+		 * DocType "Job Offer Component" — hrms, module HR.
+		 * `hrms/hrms/hr/doctype/job_offer_component/job_offer_component.json`
+		 */
+		interface JobOfferComponent {
+			/** The DocTypes on this bench with a Table of Job Offer Component: the forms its events run on. */
+			parenttype: "Employee Promotion" | "Job Offer";
+			/** Fixed Components · Data */
+			fixed_components?: string | null;
+			/** Per Cycle · Currency */
+			per_cycle?: number | null;
+			/** Yearly · Currency */
+			yearly?: number | null;
+			/** Currency · Link → Currency */
+			currency?: string | null;
+			/** Is Summary · Check */
+			is_summary?: 0 | 1;
 		}
 
 		/**
@@ -9834,6 +10156,12 @@ declare global {
 			qty?: number | null;
 			/** Operating Component · Data */
 			operating_component?: string | null;
+			/** Item Row · Data */
+			item_row?: string | null;
+			/** Work Order · Link → Work Order */
+			work_order?: string | null;
+			/** Subcontracting Order Cost · Data */
+			subcontracting_order_cost?: string | null;
 			/** Cost Center · Link → Cost Center */
 			cost_center?: string | null;
 			/** Project · Link → Project */
@@ -10349,7 +10677,7 @@ declare global {
 		 */
 		interface LeavePolicyDetail {
 			/** The DocTypes on this bench with a Table of Leave Policy Detail: the forms its events run on. */
-			parenttype: "Leave Policy";
+			parenttype: "Job Offer" | "Leave Policy";
 			/** Leave Type · Link → Leave Type */
 			leave_type?: string | null;
 			/** Annual Allocation · Float */
@@ -10476,6 +10804,8 @@ declare global {
 			account_name?: string | null;
 			/** Is Group · Check */
 			is_group?: 0 | 1;
+			/** Account Type · Data */
+			account_type?: string | null;
 		}
 
 		/**
@@ -10897,6 +11227,8 @@ declare global {
 			overproduction_percentage_for_sales_order?: number | null;
 			/** Overproduction Percentage For Work Order · Percent */
 			overproduction_percentage_for_work_order?: number | null;
+			/** Complete Work Order Based On · Select */
+			complete_work_order_based_on?: "Manufactured Qty + Process Loss Qty" | "Manufactured Qty" | "" | null;
 			/** Backflush Raw Materials Based On · Select */
 			backflush_raw_materials_based_on?: "BOM" | "Material Transferred for Manufacture" | "" | null;
 			/** Allow Continuous Material Consumption · Check */
@@ -10923,6 +11255,8 @@ declare global {
 			allow_editing_of_items_and_quantities_in_work_order?: 0 | 1;
 			/** Set Operating Cost / Secondary Items From Sub-assemblies · Check */
 			set_op_cost_and_secondary_items_from_sub_assemblies?: 0 | 1;
+			/** Enable Operations & Job Cards · Check */
+			enable_operations_and_job_cards?: 0 | 1;
 		}
 
 		/**
@@ -11321,6 +11655,8 @@ declare global {
 			due_date?: string | null;
 			/** Item Name · Data */
 			item_name?: string | null;
+			/** Currency · Link → Currency */
+			currency?: string | null;
 			/** Outstanding Amount · Currency */
 			outstanding_amount?: number | null;
 			/** Quantity · Data */
@@ -11385,6 +11721,8 @@ declare global {
 			status?: "Open" | "Quotation" | "Converted" | "Lost" | "Replied" | "Closed" | "" | null;
 			/** Detailed Reason · Small Text */
 			order_lost_reason?: string | null;
+			/** Lost On · Date */
+			lost_on?: string | null;
 			/** Expected Closing Date · Date */
 			expected_closing?: string | null;
 			/** Currency · Link → Currency */
@@ -12141,6 +12479,8 @@ declare global {
 			quality_inspection?: string | null;
 			/** Batch No · Link → Batch */
 			batch_no?: string | null;
+			/** Incoming Rate (Costing) · Currency */
+			incoming_rate?: number | null;
 			/** Allow Zero Valuation Rate · Check */
 			allow_zero_valuation_rate?: 0 | 1;
 			/** Serial No · Text */
@@ -12179,6 +12519,8 @@ declare global {
 			use_serial_batch_fields?: 0 | 1;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 		}
 
 		/**
@@ -12469,7 +12811,7 @@ declare global {
 			to_user?: string | null;
 			/** Message · Text Editor */
 			message?: string | null;
-			/** Read · Check */
+			/** Seen · Check */
 			read?: 0 | 1;
 			/** Reference Document Type · Link → DocType */
 			reference_document_type?: string | null;
@@ -12514,6 +12856,10 @@ declare global {
 			prevdoc_doctype?: string | null;
 			/** Parent Detail docname · Data */
 			parent_detail_docname?: string | null;
+			/** Sales Order Packed Item · Data */
+			sales_order_packed_item?: string | null;
+			/** Return Against Packed Item · Data */
+			return_against_packed_item?: string | null;
 			/** Actual Batch Quantity · Float */
 			actual_batch_qty?: number | null;
 			/** Incoming Rate · Currency */
@@ -12528,6 +12874,8 @@ declare global {
 			picked_qty?: number | null;
 			/** Packed Qty · Float */
 			packed_qty?: number | null;
+			/** Received Qty · Float */
+			received_qty?: number | null;
 			/** Serial and Batch Bundle · Link → Serial and Batch Bundle */
 			serial_and_batch_bundle?: string | null;
 			/** Use Serial No / Batch Fields · Check */
@@ -12536,6 +12884,8 @@ declare global {
 			delivered_by_supplier?: 0 | 1;
 			/** Requested Qty · Float */
 			requested_qty?: number | null;
+			/** Reserve Stock · Check */
+			reserve_stock?: 0 | 1;
 		}
 
 		/**
@@ -12804,6 +13154,8 @@ declare global {
 			tax_withholding_entries: FrappeChildRow<"Tax Withholding Entry">[];
 			/** Edit Tax Withholding Entries · Check */
 			override_tax_withholding_entries?: 0 | 1;
+			/** Payment Term Discounts Calculated · Check */
+			payment_term_discounts_calculated?: 0 | 1;
 		}
 
 		/**
@@ -12872,6 +13224,8 @@ declare global {
 			advance_voucher_type?: string | null;
 			/** Advance Voucher No · Dynamic Link */
 			advance_voucher_no?: string | null;
+			/** Payment Term Discount · Currency */
+			payment_term_discount?: number | null;
 		}
 
 		/**
@@ -14415,6 +14769,8 @@ declare global {
 			consider_minimum_order_qty?: 0 | 1;
 			/** Reserve Stock · Check */
 			reserve_stock?: 0 | 1;
+			/** Consider Process Loss · Check */
+			consider_process_loss?: 0 | 1;
 		}
 
 		/**
@@ -14432,6 +14788,8 @@ declare global {
 			bom_no?: string | null;
 			/** Planned Qty · Float */
 			planned_qty?: number | null;
+			/** % Process Loss · Percent */
+			process_loss_percentage?: number | null;
 			/** Finished Goods Warehouse · Link → Warehouse */
 			warehouse?: string | null;
 			/** Planned Start Date · Datetime */
@@ -14571,6 +14929,8 @@ declare global {
 			wo_produced_qty?: number | null;
 			/** Required Qty · Float */
 			required_qty?: number | null;
+			/** % Process Loss · Percent */
+			process_loss_percentage?: number | null;
 			/** Stock Reserved Qty · Float */
 			stock_reserved_qty?: number | null;
 			/** Ordered Qty · Float */
@@ -14582,10 +14942,82 @@ declare global {
 		}
 
 		/**
+		 * DocType "Proforma Invoice" — erpnext, module Selling.
+		 * `erpnext/erpnext/selling/doctype/proforma_invoice/proforma_invoice.json`
+		 */
+		interface ProformaInvoice {
+			/** Series · Select */
+			naming_series?: string | null;
+			/** Sales Order · Link → Sales Order */
+			sales_order?: string | null;
+			/** Customer · Link → Customer */
+			customer?: string | null;
+			/** Customer Name · Data */
+			customer_name?: string | null;
+			/** Date · Date */
+			proforma_date?: string | null;
+			/** Company · Link → Company */
+			company?: string | null;
+			/** Currency · Link → Currency */
+			currency?: string | null;
+			/** Based On · Select */
+			based_on?: "Quantity" | "Amount" | "" | null;
+			/** Hide Item Quantity in Print · Check */
+			hide_item_qty?: 0 | 1;
+			/** Items · Table → Proforma Invoice Item */
+			items: FrappeChildRow<"Proforma Invoice Item">[];
+			/** Total Quantity · Float */
+			total_qty?: number | null;
+			/** Grand Total · Currency */
+			grand_total?: number | null;
+			/** Print Format · Link → Print Format */
+			print_format?: string | null;
+			/** Letter Head · Link → Letter Head */
+			letter_head?: string | null;
+			/** Proforma PDF · Attach */
+			proforma_pdf?: string | null;
+			/** Status · Select */
+			status?: "Draft" | "Issued" | "Cancelled" | "" | null;
+			/** Sent On · Datetime */
+			sent_on?: string | null;
+			/** Emailed To · Small Text */
+			emailed_to?: string | null;
+			/** Amended From · Link → Proforma Invoice */
+			amended_from?: string | null;
+		}
+
+		/**
+		 * DocType "Proforma Invoice Item" — erpnext, module Selling.
+		 * `erpnext/erpnext/selling/doctype/proforma_invoice_item/proforma_invoice_item.json`
+		 */
+		interface ProformaInvoiceItem {
+			/** The DocTypes on this bench with a Table of Proforma Invoice Item: the forms its events run on. */
+			parenttype: "Proforma Invoice";
+			/** Item Code · Link → Item */
+			item_code?: string | null;
+			/** Item Name · Data */
+			item_name?: string | null;
+			/** Description · Text Editor */
+			description?: string | null;
+			/** Quantity · Float */
+			qty?: number | null;
+			/** UOM · Link → UOM */
+			uom?: string | null;
+			/** Rate · Currency */
+			rate?: number | null;
+			/** Amount · Currency */
+			amount?: number | null;
+			/** Sales Order Item · Data */
+			so_detail?: string | null;
+		}
+
+		/**
 		 * DocType "Project" — erpnext, module Projects.
 		 * `erpnext/erpnext/projects/doctype/project/project.json`
 		 */
 		interface Project {
+			/** Overview Dashboard · Vue Component */
+			overview_dashboard?: unknown;
 			/** Project Name · Data */
 			project_name?: string | null;
 			/** Status · Select */
@@ -14600,12 +15032,12 @@ declare global {
 			percent_complete?: number | null;
 			/** From Template · Link → Project Template */
 			project_template?: string | null;
-			/** Expected Start Date · Date */
+			/** Expected Start date · Date */
 			expected_start_date?: string | null;
-			/** Expected End Date · Date */
+			/** Expected End date · Date */
 			expected_end_date?: string | null;
 			/** Priority · Select */
-			priority?: "Medium" | "Low" | "High" | "" | null;
+			priority?: "Low" | "Medium" | "High" | "" | null;
 			/** Department · Link → Department */
 			department?: string | null;
 			/** Customer · Link → Customer */
@@ -14618,11 +15050,11 @@ declare global {
 			copied_from?: string | null;
 			/** Notes · Text Editor */
 			notes?: string | null;
-			/** Actual Start Date (via Timesheet) · Date */
+			/** Actual Start date (via Timesheet) · Date */
 			actual_start_date?: string | null;
-			/** Actual Time in Hours (via Timesheet) · Float */
+			/** Actual Time in hours (via Timesheet) · Float */
 			actual_time?: number | null;
-			/** Actual End Date (via Timesheet) · Date */
+			/** Actual End date (via Timesheet) · Date */
 			actual_end_date?: string | null;
 			/** Estimated Cost · Currency */
 			estimated_costing?: number | null;
@@ -14632,13 +15064,13 @@ declare global {
 			total_purchase_cost?: number | null;
 			/** Company · Link → Company */
 			company?: string | null;
-			/** Total Sales Amount (via Sales Order) · Currency */
+			/** Total Sales amount (via Sales Order) · Currency */
 			total_sales_amount?: number | null;
-			/** Total Billable Amount (via Timesheet) · Currency */
+			/** Total Billable amount (via Timesheet) · Currency */
 			total_billable_amount?: number | null;
-			/** Total Billed Amount (via Sales Invoice) · Currency */
+			/** Total Billed amount (via Sales Invoice) · Currency */
 			total_billed_amount?: number | null;
-			/** Total Consumed Material Cost (via Stock Entry) · Currency */
+			/** Total Consumed Material Cost · Currency */
 			total_consumed_material_cost?: number | null;
 			/** Default Cost Center · Link → Cost Center */
 			cost_center?: string | null;
@@ -14646,25 +15078,25 @@ declare global {
 			gross_margin?: number | null;
 			/** Gross Margin % · Percent */
 			per_gross_margin?: number | null;
-			/** Collect Progress · Check */
+			/** Email users for progress updates · Check */
 			collect_progress?: 0 | 1;
 			/** Holiday List · Link → Holiday List */
 			holiday_list?: string | null;
-			/** Frequency To Collect Progress · Select */
+			/** Frequency to collect progress · Select */
 			frequency?: "Hourly" | "Twice Daily" | "Daily" | "Weekly" | "" | null;
-			/** From Time · Time */
+			/** From time · Time */
 			from_time?: string | null;
-			/** To Time · Time */
+			/** To time · Time */
 			to_time?: string | null;
-			/** First Email · Time */
+			/** First email · Time */
 			first_email?: string | null;
-			/** Second Email · Time */
+			/** Second email · Time */
 			second_email?: string | null;
-			/** Daily Time to send · Time */
+			/** Daily time to send · Time */
 			daily_time_to_send?: string | null;
 			/** Day to Send · Select */
 			day_to_send?: "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday" | "" | null;
-			/** Weekly Time to send · Time */
+			/** Weekly time to send · Time */
 			weekly_time_to_send?: string | null;
 			/** Message · Text */
 			message?: string | null;
@@ -14672,6 +15104,8 @@ declare global {
 			naming_series?: string | null;
 			/** Subject · Data */
 			subject?: string | null;
+			/** Costing Dashboard · Vue Component */
+			costing_dashboard?: unknown;
 		}
 
 		/**
@@ -15478,6 +15912,8 @@ declare global {
 			sales_incoming_rate?: number | null;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Tax Withholding Category · Link → Tax Withholding Category */
 			tax_withholding_category?: string | null;
 			/** Delivered by Supplier · Check */
@@ -15637,6 +16073,8 @@ declare global {
 			party_account_currency?: string | null;
 			/** Inter Company Order Reference · Link → Sales Order */
 			inter_company_order_reference?: string | null;
+			/** Remarks · Small Text */
+			remarks?: string | null;
 			/** % Received · Percent */
 			per_received?: number | null;
 			/** % Billed · Percent */
@@ -15858,6 +16296,8 @@ declare global {
 			job_card?: string | null;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Subcontracted Quantity · Float */
 			subcontracted_qty?: number | null;
 		}
@@ -16245,6 +16685,8 @@ declare global {
 			stock_uom_rate?: number | null;
 			/** Delivery Note Item · Data */
 			delivery_note_item?: string | null;
+			/** Delivery Note Packed Item · Data */
+			delivery_note_packed_item?: string | null;
 			/** Margin Type · Select */
 			margin_type?: "Percentage" | "Amount" | "" | null;
 			/** Margin Rate or Amount · Float */
@@ -16289,6 +16731,8 @@ declare global {
 			sales_incoming_rate?: number | null;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Amount Difference with Purchase Invoice · Currency */
 			amount_difference_with_purchase_invoice?: number | null;
 		}
@@ -16389,6 +16833,8 @@ declare global {
 			set_by_item_tax_template?: 0 | 1;
 			/** Don't Recompute Tax · Check */
 			dont_recompute_tax?: 0 | 1;
+			/** Allocate by Item-wise Tax · Check */
+			allocate_by_item_wise_tax?: 0 | 1;
 		}
 
 		/**
@@ -17141,6 +17587,8 @@ declare global {
 			has_alternative_item?: 0 | 1;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Qty (Company) · Float */
 			company_total_stock?: number | null;
 			/** Ordered Qty · Float */
@@ -17284,6 +17732,10 @@ declare global {
 			reposting_data_file?: string | null;
 			/** Recalculate Valuation Rate · Check */
 			recalculate_valuation_rate?: 0 | 1;
+			/** Skip Unchanged Entries · Check */
+			skip_unchanged_entries?: 0 | 1;
+			/** Created by Scheduler · Check */
+			created_by_scheduler?: 0 | 1;
 		}
 
 		/**
@@ -17430,6 +17882,8 @@ declare global {
 			conversion_factor?: number | null;
 			/** Qty as per Stock UOM · Float */
 			stock_qty?: number | null;
+			/** Cost Center · Link → Cost Center */
+			cost_center?: string | null;
 		}
 
 		/**
@@ -17948,6 +18402,8 @@ declare global {
 			amended_from?: string | null;
 			/** Income Tax Slab · Link → Income Tax Slab */
 			income_tax_slab?: string | null;
+			/** Employee Promotion · Link → Employee Promotion */
+			employee_promotion?: string | null;
 			/** Currency · Link → Currency */
 			currency?: string | null;
 			/** Payroll Payable Account · Link → Account */
@@ -18545,6 +19001,10 @@ declare global {
 			page_break?: 0 | 1;
 			/** Finance Book · Link → Finance Book */
 			finance_book?: string | null;
+			/** Asset Gross Value · Currency */
+			asset_gross_value?: number | null;
+			/** Asset Value After Depreciation · Currency */
+			asset_value_after_depreciation?: number | null;
 			/** Project · Link → Project */
 			project?: string | null;
 			/** Sales Invoice Item · Data */
@@ -18569,6 +19029,8 @@ declare global {
 			use_serial_batch_fields?: 0 | 1;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Qty (Company) · Float */
 			company_total_stock?: number | null;
 			/** POS Invoice Item · Data */
@@ -19044,6 +19506,8 @@ declare global {
 			is_stock_item?: 0 | 1;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Qty (Company) · Float */
 			company_total_stock?: number | null;
 			/** Cost Center · Link → Cost Center */
@@ -19309,6 +19773,12 @@ declare global {
 			enable_utm?: 0 | 1;
 			/** Deliver secondary Items · Check */
 			deliver_secondary_items?: 0 | 1;
+			/** Enable Proforma Invoice · Check */
+			enable_proforma_invoice?: 0 | 1;
+			/** Default Proforma Print Format · Link → Print Format */
+			default_proforma_print_format?: string | null;
+			/** Proforma Email Template · Link → Email Template */
+			proforma_email_template?: string | null;
 			/** Naming Series options · Small Text */
 			naming_series_details?: string | null;
 		}
@@ -20186,7 +20656,7 @@ declare global {
 			/** Company · Link → Company */
 			company?: string | null;
 			/** Status · Select */
-			status?: "Draft" | "Queued" | "In Progress" | "Completed" | "Failed" | "Cancelled" | "" | null;
+			status?: "Draft" | "Queued" | "In Progress" | "Completed" | "Outdated" | "Failed" | "Cancelled" | "" | null;
 			/** From Date · Date */
 			from_date?: string | null;
 			/** To Date · Date */
@@ -20499,8 +20969,6 @@ declare global {
 			fiscal_year?: string | null;
 			/** Is Cancelled · Check */
 			is_cancelled?: 0 | 1;
-			/** To Rename · Check */
-			to_rename?: 0 | 1;
 			/** Dependant SLE Voucher Detail No · Data */
 			dependant_sle_voucher_detail_no?: string | null;
 			/** Recalculate Incoming/Outgoing Rate · Check */
@@ -20530,6 +20998,8 @@ declare global {
 			company?: string | null;
 			/** Purpose · Select */
 			purpose?: "Opening Stock" | "Stock Reconciliation" | "Adjustment Entry" | "" | null;
+			/** Made from Stock Valuation Comparison · Check */
+			is_made_from_valuation_comparison?: 0 | 1;
 			/** Posting Date · Date */
 			posting_date?: string | null;
 			/** Posting Time · Time */
@@ -20709,7 +21179,7 @@ declare global {
 			/** Default Stock UOM · Link → UOM */
 			stock_uom?: string | null;
 			/** Default Valuation Method · Select */
-			valuation_method?: "FIFO" | "Moving Average" | "LIFO" | "" | null;
+			valuation_method?: "FIFO" | "Moving Average" | "LIFO" | "Standard Cost" | "" | null;
 			/** Over Delivery/Receipt Allowance (%) · Float */
 			over_delivery_receipt_allowance?: number | null;
 			/** Action if Quality Inspection is not submitted · Select */
@@ -21397,6 +21867,8 @@ declare global {
 			warehouse?: string | null;
 			/** Rejected Warehouse · Link → Warehouse */
 			rejected_warehouse?: string | null;
+			/** Return Qty from Rejected Warehouse · Check */
+			return_qty_from_rejected_warehouse?: 0 | 1;
 			/** Quality Inspection · Link → Quality Inspection */
 			quality_inspection?: string | null;
 			/** Subcontracting Order · Link → Subcontracting Order */
@@ -21724,6 +22196,10 @@ declare global {
 			primary_address?: string | null;
 			/** Primary Address · Link → Address */
 			supplier_primary_address?: string | null;
+			/** Restrict to Companies · Check */
+			restrict_to_companies?: 0 | 1;
+			/** Allowed Companies · Table MultiSelect → Company Restriction */
+			allowed_companies: FrappeChildRow<"Company Restriction">[];
 			/** Supplier Portal Users · Table → Portal User */
 			portal_users: FrappeChildRow<"Portal User">[];
 			/** Customer Numbers · Table → Customer Number At Supplier */
@@ -21914,7 +22390,7 @@ declare global {
 			/** Auto Repeat · Link → Auto Repeat */
 			auto_repeat?: string | null;
 			/** Status · Select */
-			status?: "Draft" | "Submitted" | "Stopped" | "Cancelled" | "Expired" | "" | null;
+			status?: "Draft" | "Submitted" | "Partially Ordered" | "Ordered" | "Stopped" | "Cancelled" | "Expired" | "" | null;
 			/** Is Subcontracted · Check */
 			is_subcontracted?: 0 | 1;
 			/** Opportunity · Link → Opportunity */
@@ -21980,6 +22456,8 @@ declare global {
 			conversion_factor?: number | null;
 			/** Qty as per Stock UOM · Float */
 			stock_qty?: number | null;
+			/** Ordered Qty · Float */
+			ordered_qty?: number | null;
 			/** Price List Rate (Company Currency) · Currency */
 			base_price_list_rate?: number | null;
 			/** Rate · Currency */
@@ -22044,6 +22522,8 @@ declare global {
 			cost_center?: string | null;
 			/** Distributed Discount Amount · Currency */
 			distributed_discount_amount?: number | null;
+			/** Additional Discount per Stock Unit · Currency */
+			mapped_additional_discount_amount?: number | null;
 			/** Margin Type · Select */
 			margin_type?: "Percentage" | "Amount" | "" | null;
 			/** Margin Rate or Amount · Float */
@@ -23004,9 +23484,9 @@ declare global {
 			amended_from?: string | null;
 			/** Status · Select */
 			status?: "Queued" | "Running" | "Failed" | "Completed" | "Cancelled" | "" | null;
-			/** Delete Bins · Select */
+			/** Rebuild Bins · Select */
 			delete_bin_data_status?: "Pending" | "Completed" | "Skipped" | "" | null;
-			/** Delete Leads and Addresses · Select */
+			/** Delete Leads, Addresses and Contacts · Select */
 			delete_leads_and_addresses_status?: "Pending" | "Completed" | "Skipped" | "" | null;
 			/** Reset Company Default Values · Select */
 			reset_company_default_values_status?: "Pending" | "Completed" | "Skipped" | "" | null;
@@ -23131,7 +23611,7 @@ declare global {
 			prefered_email?: string | null;
 			/** Date of Birth · Date */
 			date_of_birth?: string | null;
-			/** Identification Document Type · Link → Identification Document Type */
+			/** Identification Document Type · Link → Employee Document Type */
 			personal_id_type?: string | null;
 			/** Identification Document Number · Data */
 			personal_id_number?: string | null;
@@ -23460,7 +23940,9 @@ declare global {
 			/** API Key · Data */
 			api_key?: string | null;
 			/** Frequency · Select */
-			frequency?: "30 mins" | "1 hr" | "6 hrs" | "Daily" | "" | null;
+			frequency?: "1 hr" | "6 hrs" | "Daily" | "" | null;
+			/** Last YouTube Update · Datetime */
+			last_youtube_update?: string | null;
 		}
 
 		/**
@@ -23739,8 +24221,10 @@ declare global {
 			production_plan_sub_assembly_item?: string | null;
 			/** Process Loss Qty · Float */
 			process_loss_qty?: number | null;
-			/** Track Semi Finished Goods · Check */
+			/** Produce Item per Operation · Check */
 			track_semi_finished_goods?: 0 | 1;
+			/** Complete Work Order Based On · Select */
+			complete_work_order_based_on?: "Manufactured Qty + Process Loss Qty" | "Manufactured Qty" | "" | null;
 			/** Reserve Stock · Check */
 			reserve_stock?: 0 | 1;
 			/** Disassembled Qty · Float */
@@ -23803,6 +24287,10 @@ declare global {
 			required_qty?: number | null;
 			/** Transferred Qty · Float */
 			transferred_qty?: number | null;
+			/** Requested Qty · Float */
+			requested_qty?: number | null;
+			/** Picked Qty · Float */
+			picked_qty?: number | null;
 			/** Allow Alternative Item · Check */
 			allow_alternative_item?: 0 | 1;
 			/** Include Item In Manufacturing · Check */
@@ -23819,6 +24307,8 @@ declare global {
 			amount?: number | null;
 			/** Returned Qty · Float */
 			returned_qty?: number | null;
+			/** Subcontracted Qty · Float */
+			subcontracted_qty?: number | null;
 			/** Operation Row Id · Int */
 			operation_row_id?: number | null;
 			/** Stock UOM · Link → UOM */
@@ -23844,6 +24334,8 @@ declare global {
 			operation?: string | null;
 			/** BOM · Link → BOM */
 			bom?: string | null;
+			/** BOM Operation · Data */
+			bom_operation?: string | null;
 			/** Operation Description · Text Editor */
 			description?: string | null;
 			/** Completed Qty · Float */
@@ -23878,10 +24370,12 @@ declare global {
 			workstation_type?: string | null;
 			/** Process Loss Qty · Float */
 			process_loss_qty?: number | null;
-			/** BOM No (For Semi-Finished Goods) · Link → BOM */
+			/** Output Item BOM · Link → BOM */
 			bom_no?: string | null;
-			/** Semi Finished Goods / Finished Goods · Link → Item */
+			/** Output Item · Link → Item */
 			finished_good?: string | null;
+			/** Output Qty · Float */
+			output_qty?: number | null;
 			/** WIP WH · Link → Warehouse */
 			wip_warehouse?: string | null;
 			/** Finished Goods Warehouse · Link → Warehouse */
@@ -24144,7 +24638,6 @@ export type AppointmentBookingSettings = FrappeDocTypeFields.AppointmentBookingS
 export type AppointmentBookingSlots = FrappeDocTypeFields.AppointmentBookingSlots;
 export type AppointmentLetter = FrappeDocTypeFields.AppointmentLetter;
 export type AppointmentLetterTemplate = FrappeDocTypeFields.AppointmentLetterTemplate;
-export type AppointmentLettercontent = FrappeDocTypeFields.AppointmentLettercontent;
 export type Appraisal = FrappeDocTypeFields.Appraisal;
 export type AppraisalCycle = FrappeDocTypeFields.AppraisalCycle;
 export type AppraisalGoal = FrappeDocTypeFields.AppraisalGoal;
@@ -24172,6 +24665,7 @@ export type AssetMovementItem = FrappeDocTypeFields.AssetMovementItem;
 export type AssetRepair = FrappeDocTypeFields.AssetRepair;
 export type AssetRepairConsumedItem = FrappeDocTypeFields.AssetRepairConsumedItem;
 export type AssetRepairPurchaseInvoice = FrappeDocTypeFields.AssetRepairPurchaseInvoice;
+export type AssetRequest = FrappeDocTypeFields.AssetRequest;
 export type AssetShiftAllocation = FrappeDocTypeFields.AssetShiftAllocation;
 export type AssetShiftFactor = FrappeDocTypeFields.AssetShiftFactor;
 export type AssetValueAdjustment = FrappeDocTypeFields.AssetValueAdjustment;
@@ -24186,6 +24680,8 @@ export type AvailabilityOfSlots = FrappeDocTypeFields.AvailabilityOfSlots;
 export type BOM = FrappeDocTypeFields.BOM;
 export type BOMCreator = FrappeDocTypeFields.BOMCreator;
 export type BOMCreatorItem = FrappeDocTypeFields.BOMCreatorItem;
+export type BOMCreatorMaterial = FrappeDocTypeFields.BOMCreatorMaterial;
+export type BOMCreatorOperation = FrappeDocTypeFields.BOMCreatorOperation;
 export type BOMExplosionItem = FrappeDocTypeFields.BOMExplosionItem;
 export type BOMItem = FrappeDocTypeFields.BOMItem;
 export type BOMOperation = FrappeDocTypeFields.BOMOperation;
@@ -24202,6 +24698,7 @@ export type BankAccountSubtype = FrappeDocTypeFields.BankAccountSubtype;
 export type BankAccountType = FrappeDocTypeFields.BankAccountType;
 export type BankClearance = FrappeDocTypeFields.BankClearance;
 export type BankClearanceDetail = FrappeDocTypeFields.BankClearanceDetail;
+export type BankDetailsChangeRequest = FrappeDocTypeFields.BankDetailsChangeRequest;
 export type BankGuarantee = FrappeDocTypeFields.BankGuarantee;
 export type BankReconciliationTool = FrappeDocTypeFields.BankReconciliationTool;
 export type BankStatementImport = FrappeDocTypeFields.BankStatementImport;
@@ -24244,6 +24741,7 @@ export type CommonCode = FrappeDocTypeFields.CommonCode;
 export type CommunicationMedium = FrappeDocTypeFields.CommunicationMedium;
 export type CommunicationMediumTimeslot = FrappeDocTypeFields.CommunicationMediumTimeslot;
 export type Company = FrappeDocTypeFields.Company;
+export type CompanyRestriction = FrappeDocTypeFields.CompanyRestriction;
 export type CompensatoryLeaveRequest = FrappeDocTypeFields.CompensatoryLeaveRequest;
 export type Competitor = FrappeDocTypeFields.Competitor;
 export type CompetitorDetail = FrappeDocTypeFields.CompetitorDetail;
@@ -24266,9 +24764,6 @@ export type CustomerGroupItem = FrappeDocTypeFields.CustomerGroupItem;
 export type CustomerItem = FrappeDocTypeFields.CustomerItem;
 export type CustomerNumberAtSupplier = FrappeDocTypeFields.CustomerNumberAtSupplier;
 export type CustomsTariffNumber = FrappeDocTypeFields.CustomsTariffNumber;
-export type DailyWorkSummary = FrappeDocTypeFields.DailyWorkSummary;
-export type DailyWorkSummaryGroup = FrappeDocTypeFields.DailyWorkSummaryGroup;
-export type DailyWorkSummaryGroupUser = FrappeDocTypeFields.DailyWorkSummaryGroupUser;
 export type DeliveryNote = FrappeDocTypeFields.DeliveryNote;
 export type DeliveryNoteItem = FrappeDocTypeFields.DeliveryNoteItem;
 export type DeliveryScheduleItem = FrappeDocTypeFields.DeliveryScheduleItem;
@@ -24304,6 +24799,8 @@ export type EmployeeBenefitLedger = FrappeDocTypeFields.EmployeeBenefitLedger;
 export type EmployeeBoardingActivity = FrappeDocTypeFields.EmployeeBoardingActivity;
 export type EmployeeCheckin = FrappeDocTypeFields.EmployeeCheckin;
 export type EmployeeCostCenter = FrappeDocTypeFields.EmployeeCostCenter;
+export type EmployeeDocument = FrappeDocTypeFields.EmployeeDocument;
+export type EmployeeDocumentType = FrappeDocTypeFields.EmployeeDocumentType;
 export type EmployeeEducation = FrappeDocTypeFields.EmployeeEducation;
 export type EmployeeExternalWorkHistory = FrappeDocTypeFields.EmployeeExternalWorkHistory;
 export type EmployeeFeedbackCriteria = FrappeDocTypeFields.EmployeeFeedbackCriteria;
@@ -24319,6 +24816,7 @@ export type EmployeeOnboarding = FrappeDocTypeFields.EmployeeOnboarding;
 export type EmployeeOnboardingTemplate = FrappeDocTypeFields.EmployeeOnboardingTemplate;
 export type EmployeeOtherIncome = FrappeDocTypeFields.EmployeeOtherIncome;
 export type EmployeePerformanceFeedback = FrappeDocTypeFields.EmployeePerformanceFeedback;
+export type EmployeeProfileSection = FrappeDocTypeFields.EmployeeProfileSection;
 export type EmployeePromotion = FrappeDocTypeFields.EmployeePromotion;
 export type EmployeePropertyHistory = FrappeDocTypeFields.EmployeePropertyHistory;
 export type EmployeeReferral = FrappeDocTypeFields.EmployeeReferral;
@@ -24367,7 +24865,6 @@ export type HRTelemetryMilestone = FrappeDocTypeFields.HRTelemetryMilestone;
 export type Holiday = FrappeDocTypeFields.Holiday;
 export type HolidayList = FrappeDocTypeFields.HolidayList;
 export type HolidayListAssignment = FrappeDocTypeFields.HolidayListAssignment;
-export type IdentificationDocumentType = FrappeDocTypeFields.IdentificationDocumentType;
 export type ImportSupplierInvoice = FrappeDocTypeFields.ImportSupplierInvoice;
 export type IncomeTaxSlab = FrappeDocTypeFields.IncomeTaxSlab;
 export type IncomeTaxSlabOtherCharges = FrappeDocTypeFields.IncomeTaxSlabOtherCharges;
@@ -24401,6 +24898,7 @@ export type ItemManufacturer = FrappeDocTypeFields.ItemManufacturer;
 export type ItemPrice = FrappeDocTypeFields.ItemPrice;
 export type ItemQualityInspectionParameter = FrappeDocTypeFields.ItemQualityInspectionParameter;
 export type ItemReorder = FrappeDocTypeFields.ItemReorder;
+export type ItemStandardCost = FrappeDocTypeFields.ItemStandardCost;
 export type ItemSupplier = FrappeDocTypeFields.ItemSupplier;
 export type ItemTax = FrappeDocTypeFields.ItemTax;
 export type ItemTaxTemplate = FrappeDocTypeFields.ItemTaxTemplate;
@@ -24419,6 +24917,7 @@ export type JobCardScheduledTime = FrappeDocTypeFields.JobCardScheduledTime;
 export type JobCardSecondaryItem = FrappeDocTypeFields.JobCardSecondaryItem;
 export type JobCardTimeLog = FrappeDocTypeFields.JobCardTimeLog;
 export type JobOffer = FrappeDocTypeFields.JobOffer;
+export type JobOfferComponent = FrappeDocTypeFields.JobOfferComponent;
 export type JobOfferTerm = FrappeDocTypeFields.JobOfferTerm;
 export type JobOfferTermTemplate = FrappeDocTypeFields.JobOfferTermTemplate;
 export type JobOpening = FrappeDocTypeFields.JobOpening;
@@ -24581,6 +25080,8 @@ export type ProductionPlanMaterialRequest = FrappeDocTypeFields.ProductionPlanMa
 export type ProductionPlanMaterialRequestWarehouse = FrappeDocTypeFields.ProductionPlanMaterialRequestWarehouse;
 export type ProductionPlanSalesOrder = FrappeDocTypeFields.ProductionPlanSalesOrder;
 export type ProductionPlanSubAssemblyItem = FrappeDocTypeFields.ProductionPlanSubAssemblyItem;
+export type ProformaInvoice = FrappeDocTypeFields.ProformaInvoice;
+export type ProformaInvoiceItem = FrappeDocTypeFields.ProformaInvoiceItem;
 export type Project = FrappeDocTypeFields.Project;
 export type ProjectTemplate = FrappeDocTypeFields.ProjectTemplate;
 export type ProjectTemplateTask = FrappeDocTypeFields.ProjectTemplateTask;
