@@ -1,5 +1,27 @@
 # Changelog
 
+## [16.2.0](https://github.com/Avunu/employee_timeclock/compare/v16.1.0...v16.2.0) (2026-12-31)
+
+
+### Features
+
+* **workday management:** show each shift's in and out punches in one row ([#190](https://github.com/Avunu/employee_timeclock/issues/190)) ([4cc0281](https://github.com/Avunu/employee_timeclock/commit/4cc0281dbd98212753fe6213fbcc592a5fdfcc42))
+
+
+### Bug Fixes
+
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([ff0605a](https://github.com/Avunu/employee_timeclock/commit/ff0605a803a33e04289c6e561c11dfcffd21bb59))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([c41b1e4](https://github.com/Avunu/employee_timeclock/commit/c41b1e41bada33b2e6696ef7238974b3d70776b9))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.4.0 to 0.7.0 in the actions group ([#167](https://github.com/Avunu/employee_timeclock/issues/167)) ([c41b1e4](https://github.com/Avunu/employee_timeclock/commit/c41b1e41bada33b2e6696ef7238974b3d70776b9))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.7.0 to 0.8.0 in the actions group ([#194](https://github.com/Avunu/employee_timeclock/issues/194)) ([ff0605a](https://github.com/Avunu/employee_timeclock/commit/ff0605a803a33e04289c6e561c11dfcffd21bb59))
+* **deps:** bump frappe-ui to 1.3.0 and stop declaring tailwindcss directly ([#197](https://github.com/Avunu/employee_timeclock/issues/197)) ([b27c9dd](https://github.com/Avunu/employee_timeclock/commit/b27c9dd620999b48efc36c01ddf735a80ce64a93))
+* **deps:** bump frappe-ui to 1.3.0 and stop declaring tailwindcss directly ([#198](https://github.com/Avunu/employee_timeclock/issues/198)) ([b27c9dd](https://github.com/Avunu/employee_timeclock/commit/b27c9dd620999b48efc36c01ddf735a80ce64a93))
+* **deps:** bump https://github.com/agritheory/test_utils ([e96269d](https://github.com/Avunu/employee_timeclock/commit/e96269db5c4c5d2d4ce327faf9c5b9ca0bc64d37))
+* **deps:** bump https://github.com/agritheory/test_utils from v1.31.1 to 1.31.2 in the test-utils group ([#168](https://github.com/Avunu/employee_timeclock/issues/168)) ([e96269d](https://github.com/Avunu/employee_timeclock/commit/e96269db5c4c5d2d4ce327faf9c5b9ca0bc64d37))
+* **deps:** bump plotly.js-dist-min ([e78bb2c](https://github.com/Avunu/employee_timeclock/commit/e78bb2c1fb57607eef3405ef8b627e1ed49fb593))
+* **deps:** bump plotly.js-dist-min from 4.3.1 to 4.4.0 in the production group ([#173](https://github.com/Avunu/employee_timeclock/issues/173)) ([e78bb2c](https://github.com/Avunu/employee_timeclock/commit/e78bb2c1fb57607eef3405ef8b627e1ed49fb593))
+* **deps:** bump vue-router from 5.7.6 to 5.7.7 in the production group ([#184](https://github.com/Avunu/employee_timeclock/issues/184)) ([7bdc503](https://github.com/Avunu/employee_timeclock/commit/7bdc5039d44ab77650199ae19548817f407a1e77))
+
 ## [16.1.0](https://github.com/Avunu/employee_timeclock/compare/v16.0.0...v16.1.0) (2026-12-26)
 
 
