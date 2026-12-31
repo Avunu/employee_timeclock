@@ -6,7 +6,7 @@
 			label: selected || 'Select Workstation',
 			theme: 'green',
 			variant: 'outline',
-			size: '2xl',
+			size: 'lg',
 		}"
 	/>
 </template>

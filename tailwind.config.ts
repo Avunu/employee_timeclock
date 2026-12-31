@@ -1,10 +1,14 @@
 // Copyright (c) 2026, Avunu LLC and contributors
 // For license information, please see license.txt
 
-import type { Config } from "tailwindcss";
-import defaultTheme from "tailwindcss/defaultTheme";
+import { createRequire } from "node:module";
 
-const config: Config = {
+// Tailwind is frappe-ui's peer dependency (tailwindcss >=3.4.2 <4), not a direct one of this app, so
+// load it from frappe-ui's install, the same copy its preset comes from.
+const requireFromFrappeUI = createRequire(require.resolve("./node_modules/frappe-ui/tailwind/preset.js"));
+const defaultTheme = requireFromFrappeUI("tailwindcss/defaultTheme");
+
+const config = {
 	presets: [require("./node_modules/frappe-ui/tailwind/preset.js")],
 	content: [
 		"./employee_timeclock/public/js/**/*.{html,vue,js,ts,jsx,tsx}",
