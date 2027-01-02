@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-pr-policy.yml@84078b1c735fce4af9d9badee68b03b07e275341 # v3.6.1
+    uses: Avunu/frappe-nix/.github/workflows/app-pr-policy.yml@4157cd29625080aa28f357519bdf5a7b83d28af9 # v4.1.0
     with:
       app: employee_timeclock
       integration-branch: develop
